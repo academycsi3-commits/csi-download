@@ -18,6 +18,16 @@ a{color:#D9B66E}a:hover{color:#F0D394}
 
 html{scroll-behavior:smooth}
 a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
+
+@keyframes csiPulse{0%{box-shadow:0 0 0 0 rgba(127,211,166,.55)}70%{box-shadow:0 0 0 7px rgba(127,211,166,0)}100%{box-shadow:0 0 0 0 rgba(127,211,166,0)}}
+@keyframes csiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes csiRise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes csiDot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+.csi-float{animation:csiFloat 6.5s ease-in-out infinite}
+.csi-pulse{animation:csiPulse 2s ease-out infinite}
+.csi-rise{animation:csiRise .55s ease both}
+.csi-dot{animation:csiDot 1.3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.csi-float,.csi-pulse,.csi-rise,.csi-dot{animation:none!important}}
 </style>
 </head>
 <body>
@@ -229,29 +239,125 @@ a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
 </section>
 
 <!-- Comment acheter -->
-<section id="acheter" style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
+<section id="acheter" style="position: relative; overflow: hidden; border-top: 1px solid #1F2E2A">
+<div style="position: absolute; top: -120px; right: -100px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(217,182,110,0.10), transparent 68%); pointer-events: none"></div>
+<div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 88px 24px">
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E">Comment acheter</p>
-<h2 style="margin: 10px 0 48px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5">Trois étapes, cinq minutes.</h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<li style="border-top: 2px solid #D9B66E; padding-top: 20px">
-<p style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; color: #D9B66E">Étape 1</p>
-<h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Installez et notez votre code</h3>
-<p style="margin: 0; color: #B8C4C0">Dans CSI Download : Réglages, puis Licence. Votre « code poste » s'affiche, par exemple H2YC-GZUP.</p>
-</li>
-<li style="border-top: 2px solid #D9B66E; padding-top: 20px">
-<p style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; color: #D9B66E">Étape 2</p>
+<h2 style="margin: 10px 0 10px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5; max-width: 720px">Payez en cinq minutes, par Mobile Money.</h2>
+<p style="margin: 0 0 52px; color: #B8C4C0; max-width: 580px; font-size: 18px">Depuis Ouagadougou, du lundi au samedi. En face de vous, une personne sur WhatsApp — pas un robot, pas un formulaire.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+
+<!-- Parcours, en frise verticale -->
+<div style="flex: 1 1 430px; min-width: 0">
+
+<div style="display: flex; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #D9B66E; color: #0C1513; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">1</span>
+<span style="flex: 1; width: 2px; background: linear-gradient(#D9B66E, #2A3A34); margin: 8px 0; border-radius: 2px"></span>
+</div>
+<div style="padding-bottom: 30px">
+<h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Notez votre code poste</h3>
+<p style="margin: 0; color: #B8C4C0">Dans CSI Download : <strong style="color: #F4F6F5">Réglages ▸ Licence</strong>. Votre code s'affiche, par exemple <span style="font-family: 'Courier New', monospace; color: #D9B66E; letter-spacing: 1px">H2YC-GZUP</span>.</p>
+</div>
+</div>
+
+<div style="display: flex; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #D9B66E; color: #0C1513; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">2</span>
+<span style="flex: 1; width: 2px; background: linear-gradient(#D9B66E, #2A3A34); margin: 8px 0; border-radius: 2px"></span>
+</div>
+<div style="padding-bottom: 30px">
 <h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Payez par Mobile Money</h3>
-<p style="margin: 0; color: #B8C4C0">Par Mobile Money au <strong style="color: #F4F6F5; white-space: nowrap">+226 66 49 32 31</strong>. Envoyez la capture du paiement et votre code poste sur WhatsApp.</p>
-</li>
-<li style="border-top: 2px solid #D9B66E; padding-top: 20px">
-<p style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; color: #D9B66E">Étape 3</p>
+<p style="margin: 0 0 14px; color: #B8C4C0">Au <strong style="color: #F4F6F5; white-space: nowrap">+226 66 49 32 31</strong>, puis envoyez la capture du paiement et votre code poste sur WhatsApp.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 9px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #F2B079; background: rgba(245,130,31,0.12); border: 1px solid rgba(245,130,31,0.28); border-radius: 999px; padding: 5px 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5821F"></span>Orange Money</span>
+<span style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #86B2F2; background: rgba(30,111,232,0.12); border: 1px solid rgba(30,111,232,0.28); border-radius: 999px; padding: 5px 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1E6FE8"></span>Moov Money</span>
+</div>
+</div>
+</div>
+
+<div style="display: flex; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: center">
+<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #D9B66E; color: #0C1513; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">3</span>
+</div>
+<div>
 <h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Collez votre clé</h3>
-<p style="margin: 0; color: #B8C4C0">Vous recevez votre clé par WhatsApp. Collez-la dans Réglages, Licence, puis cliquez sur Activer. C'est fait.</p>
-</li>
-</ol>
-<div style="margin-top: 44px; background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
-<p style="margin: 0; color: #E9EEEB; font-size: 18px">Une question avant d'acheter ? Écrivez-nous.</p>
-<a href="https://wa.me/22676129463?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20CSI%20Download." style="background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 12px">WhatsApp +226 76 12 94 63</a>
+<p style="margin: 0; color: #B8C4C0">On vous renvoie votre clé par WhatsApp. Collez-la dans <strong style="color: #F4F6F5">Réglages ▸ Licence</strong>, cliquez sur <strong style="color: #F4F6F5">Activer</strong>. C'est fait.</p>
+</div>
+</div>
+
+</div>
+
+<!-- Téléphone : l'échange qui se passe pour de vrai -->
+<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center">
+<div class="csi-float" style="width: 310px; max-width: 100%; background: #0A1210; border: 1px solid #2A3A34; border-radius: 42px; padding: 11px; box-shadow: 0 45px 95px rgba(0,0,0,0.55)">
+<div style="background: #0E1613; border-radius: 32px; overflow: hidden">
+
+<!-- encoche -->
+<div style="height: 28px; display: flex; align-items: center; justify-content: center"><span style="width: 92px; height: 6px; background: #1C2A26; border-radius: 999px"></span></div>
+
+<!-- en-tête de la discussion -->
+<div style="display: flex; align-items: center; gap: 11px; padding: 10px 15px; background: #11201C; border-bottom: 1px solid #1E2E29">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: #0E3F33; color: #D4B26A; font-family: Sora, sans-serif; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">C</span>
+<div style="line-height: 1.25">
+<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 14px; color: #F4F6F5">CSI Download</div>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #7FD3A6"><span class="csi-pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #7FD3A6"></span>en ligne</div>
+</div>
+</div>
+
+<!-- fil de discussion -->
+<div style="padding: 15px 13px 17px; display: flex; flex-direction: column; gap: 9px; background: #0E1613">
+<div style="align-self: center; font-size: 11px; color: #6E807A; background: #15221E; border-radius: 999px; padding: 3px 11px; margin-bottom: 2px">Aujourd'hui</div>
+
+<!-- client -->
+<div class="csi-rise" style="align-self: flex-end; max-width: 82%; background: #124A3A; color: #ECF3EF; border-radius: 14px 14px 4px 14px; padding: 8px 11px; font-size: 13.5px; animation-delay: .05s">Bonjour 👋 je veux la version Pro</div>
+
+<!-- preuve de paiement -->
+<div class="csi-rise" style="align-self: flex-end; max-width: 82%; background: #124A3A; border-radius: 14px 14px 4px 14px; padding: 7px; animation-delay: .35s">
+<div style="display: flex; align-items: center; gap: 9px; background: rgba(245,130,31,0.16); border-radius: 10px; padding: 8px 10px">
+<span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: #F5821F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1513" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></span>
+<div style="line-height: 1.3"><div style="font-size: 11px; color: #E9EEEB; opacity: .8">Orange Money · envoyé</div><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF">10 000 FCFA</div></div>
+</div>
+<div style="text-align: right; font-size: 10px; color: #A7C4B8; margin-top: 4px">19:02 ✓✓</div>
+</div>
+
+<!-- code poste -->
+<div class="csi-rise" style="align-self: flex-end; max-width: 82%; background: #124A3A; color: #ECF3EF; border-radius: 14px 14px 4px 14px; padding: 8px 11px; font-size: 13.5px; animation-delay: .6s">Mon code poste : <span style="font-family: 'Courier New', monospace; letter-spacing: 1px; color: #FFE6B8">H2YC-GZUP</span></div>
+
+<!-- CSI répond -->
+<div class="csi-rise" style="align-self: flex-start; max-width: 82%; background: #1B2A26; color: #E9EEEB; border-radius: 14px 14px 14px 4px; padding: 8px 11px; font-size: 13.5px; animation-delay: .95s">Bien reçu, merci ! Voici votre clé 🔑</div>
+
+<div class="csi-rise" style="align-self: flex-start; max-width: 82%; background: #1B2A26; border-radius: 14px 14px 14px 4px; padding: 9px 11px; animation-delay: 1.15s">
+<div style="font-size: 11px; color: #8FA19B; margin-bottom: 3px">Votre clé Pro · à vie</div>
+<div style="font-family: 'Courier New', monospace; letter-spacing: 1.5px; font-size: 14px; color: #D9B66E">CSIP-7K2M-9QXE-H4D8</div>
+</div>
+
+<div class="csi-rise" style="align-self: flex-start; max-width: 82%; background: #1B2A26; color: #E9EEEB; border-radius: 14px 14px 14px 4px; padding: 8px 11px; font-size: 13.5px; animation-delay: 1.35s">Collez-la dans Réglages ▸ Licence ✅</div>
+
+<!-- en train d'écrire -->
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 4px; background: #1B2A26; border-radius: 14px; padding: 10px 13px; margin-top: 1px">
+<span class="csi-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8FA19B"></span>
+<span class="csi-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8FA19B; animation-delay: .2s"></span>
+<span class="csi-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8FA19B; animation-delay: .4s"></span>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Bandeau : une question -->
+<div style="margin-top: 52px; background: linear-gradient(135deg, #16251F, #13201D); border: 1px solid #2A3A34; border-radius: 18px; padding: 26px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
+<div>
+<p style="margin: 0 0 4px; font-family: Sora, sans-serif; font-weight: 600; font-size: 19px; color: #F4F6F5">Une question avant d'acheter ?</p>
+<p style="margin: 0; color: #B8C4C0; font-size: 15px">On répond vite, en français, depuis Ouaga.</p>
+</div>
+<a href="https://wa.me/22676129463?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20CSI%20Download." style="display: inline-flex; align-items: center; gap: 9px; background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0C1513"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4zm4.6 10.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.7.7-.9 1.7-.5 2.8a9 9 0 0 0 4.7 4.4c1.3.5 2.3.4 3-.1.4-.3.7-.8.8-1.2.1-.3.1-.6 0-.7l-.2-.1z"></path></svg>WhatsApp +226 76 12 94 63</a>
+</div>
+
 </div>
 </section>
 
