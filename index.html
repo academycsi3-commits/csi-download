@@ -23,11 +23,19 @@ a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
 @keyframes csiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes csiRise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes csiDot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+@keyframes csiFill{0%{transform:scaleX(.06)}100%{transform:scaleX(1)}}
+@keyframes csiShimmer{0%{background-position:-160% 0}100%{background-position:260% 0}}
+@keyframes csiGlow{0%,100%{opacity:.45;transform:translate(0,0) scale(1)}50%{opacity:.8;transform:translate(0,-16px) scale(1.07)}}
+@keyframes csiBadge{0%,100%{opacity:1}50%{opacity:.5}}
 .csi-float{animation:csiFloat 6.5s ease-in-out infinite}
 .csi-pulse{animation:csiPulse 2s ease-out infinite}
 .csi-rise{animation:csiRise .55s ease both}
 .csi-dot{animation:csiDot 1.3s ease-in-out infinite}
-@media (prefers-reduced-motion: reduce){.csi-float,.csi-pulse,.csi-rise,.csi-dot{animation:none!important}}
+.csi-glow{animation:csiGlow 9s ease-in-out infinite}
+.csi-badge{animation:csiBadge 1.8s ease-in-out infinite}
+.csi-chunk{transform-origin:left center;animation:csiFill 1.8s ease-in-out infinite alternate}
+.csi-shimmer{background:linear-gradient(90deg,#B4863A,#D9B66E,#F2D79A,#D9B66E,#B4863A);background-size:200% 100%;animation:csiShimmer 2.4s linear infinite}
+@media (prefers-reduced-motion: reduce){.csi-float,.csi-pulse,.csi-rise,.csi-dot,.csi-glow,.csi-badge,.csi-chunk,.csi-shimmer{animation:none!important}}
 </style>
 </head>
 <body>
@@ -51,9 +59,12 @@ a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
 </header>
 
 <!-- Accroche -->
-<section id="haut" style="max-width: 1180px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<section id="haut" style="position: relative; overflow: hidden">
+<div class="csi-glow" style="position: absolute; top: -60px; right: 6%; width: 540px; height: 540px; max-width: 70vw; background: radial-gradient(circle, rgba(217,182,110,0.16), transparent 66%); pointer-events: none; z-index: 0"></div>
+<div class="csi-glow" style="position: absolute; bottom: -120px; left: -80px; width: 460px; height: 460px; background: radial-gradient(circle, rgba(14,63,51,0.5), transparent 68%); pointer-events: none; z-index: 0; animation-delay: 2s"></div>
+<div style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
 <div style="flex: 1 1 460px; min-width: 0">
-<p style="margin: 0 0 18px; display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E; border: 1px solid #3A3423; border-radius: 999px; padding: 6px 14px">Fait à Ouagadougou · par CSI Academy</p>
+<p style="margin: 0 0 18px; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E; border: 1px solid #3A3423; border-radius: 999px; padding: 6px 14px"><span class="csi-pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #D9B66E"></span>Fait à Ouagadougou · par CSI Academy</p>
 <h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.06; letter-spacing: -0.025em; color: #F4F6F5">Téléchargez plus vite.<br><span style="color: #D9B66E">Dépensez moins de data.</span></h1>
 <p style="margin: 24px 0 0; font-size: 19px; color: #B8C4C0; max-width: 560px">Le gestionnaire de téléchargement pensé pour nos connexions : il découpe chaque fichier pour aller plus vite, reprend tout seul après une coupure et respecte votre forfait. En français, payable par Mobile Money.</p>
 <div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px">
@@ -63,31 +74,32 @@ a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
 <p style="margin: 18px 0 0; font-size: 14px; color: #8FA19B">15 jours d'essai Pro offerts · Windows 10 et 11 · Extension Chrome, Edge et Firefox</p>
 </div>
 
-<!-- Aperçu du logiciel -->
-<div aria-label="Aperçu de CSI Download pendant un téléchargement" role="img" style="flex: 1 1 420px; min-width: 0; background: #13201D; border: 1px solid #23342F; border-radius: 18px; padding: 22px; box-shadow: 0 30px 80px rgba(0,0,0,0.35)">
+<!-- Aperçu du logiciel : un téléchargement qui avance en direct -->
+<div aria-label="Aperçu de CSI Download pendant un téléchargement" role="img" class="csi-float" style="flex: 1 1 420px; min-width: 0; background: linear-gradient(160deg, #15241F, #111D1A); border: 1px solid #28382F; border-radius: 18px; padding: 22px; box-shadow: 0 34px 90px rgba(0,0,0,0.45)">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px">
-<span style="font-family: Sora, sans-serif; font-weight: 600; font-size: 15px; color: #F4F6F5">Formation_module3.mp4</span>
-<span style="font-size: 12px; font-weight: 700; color: #0C1513; background: #D9B66E; border-radius: 999px; padding: 3px 10px">En cours</span>
+<span style="display: inline-flex; align-items: center; gap: 10px; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px; color: #F4F6F5"><span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: #0E3F33; color: #D4B26A; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 8 6 4-6 4V8z"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect></svg></span>Formation_module3.mp4</span>
+<span class="csi-badge" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #0C1513; background: #D9B66E; border-radius: 999px; padding: 3px 11px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #0C1513"></span>En cours</span>
 </div>
 <div style="display: flex; gap: 4px; height: 14px">
-<div style="flex: 1; background: #D9B66E; border-radius: 3px"></div>
-<div style="flex: 1; background: #D9B66E; border-radius: 3px"></div>
-<div style="flex: 1; background: linear-gradient(90deg, #D9B66E 70%, #27382F 70%); border-radius: 3px"></div>
-<div style="flex: 1; background: #D9B66E; border-radius: 3px"></div>
-<div style="flex: 1; background: linear-gradient(90deg, #D9B66E 45%, #27382F 45%); border-radius: 3px"></div>
-<div style="flex: 1; background: #D9B66E; border-radius: 3px"></div>
-<div style="flex: 1; background: linear-gradient(90deg, #D9B66E 85%, #27382F 85%); border-radius: 3px"></div>
-<div style="flex: 1; background: linear-gradient(90deg, #D9B66E 30%, #27382F 30%); border-radius: 3px"></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.6s; animation-delay: 0s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.1s; animation-delay: .25s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.8s; animation-delay: .5s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.4s; animation-delay: .15s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.9s; animation-delay: .6s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.2s; animation-delay: .35s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.7s; animation-delay: .7s"></div></div>
+<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.3s; animation-delay: .45s"></div></div>
 </div>
-<p style="margin: 10px 0 20px; font-size: 13px; color: #8FA19B">8 connexions en même temps · une connexion libre aide aussitôt la plus lente</p>
+<p style="margin: 10px 0 16px; font-size: 13px; color: #8FA19B">8 connexions en même temps · une connexion libre aide aussitôt la plus lente</p>
+<div style="height: 8px; background: #0C1513; border-radius: 999px; overflow: hidden; margin-bottom: 20px"><div id="csi-bar" class="csi-shimmer" style="height: 100%; width: 78%; border-radius: 999px; transition: width .3s ease"></div></div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
 <div style="background: #0F1A17; border-radius: 12px; padding: 14px">
 <div style="font-size: 12px; color: #8FA19B">Vitesse</div>
-<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">3,8 Mo/s</div>
+<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5"><span id="csi-speed">3,8</span> Mo/s</div>
 </div>
 <div style="background: #0F1A17; border-radius: 12px; padding: 14px">
 <div style="font-size: 12px; color: #8FA19B">Reçu</div>
-<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">78 %</div>
+<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5"><span id="csi-pct">78</span> %</div>
 </div>
 <div style="background: #0F1A17; border-radius: 12px; padding: 14px">
 <div style="font-size: 12px; color: #8FA19B">Aujourd'hui</div>
@@ -97,6 +109,7 @@ a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
 <div style="margin-top: 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #7FD3A6">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
 <span>Rapport_annuel.pdf terminé · aucune menace détectée</span>
+</div>
 </div>
 </div>
 </section>
@@ -409,5 +422,26 @@ a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
 </footer>
 
 </div>
+<script>
+(function(){
+  try{
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bar=document.getElementById('csi-bar'),
+        pct=document.getElementById('csi-pct'),
+        spd=document.getElementById('csi-speed');
+    if(!bar||!pct||!spd) return;
+    var p=58;
+    setInterval(function(){
+      p += Math.random()*4 + 1.4;
+      if(p>100){ p = 12 + Math.random()*22; }   // le fichier finit, un autre démarre
+      var v=Math.round(p);
+      bar.style.width = v + '%';
+      pct.textContent = v;
+      var s = (2.6 + Math.random()*2.3);          // débit qui fluctue
+      spd.textContent = s.toFixed(1).replace('.', ',');
+    }, 320);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
