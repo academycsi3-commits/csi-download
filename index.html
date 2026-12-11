@@ -1,447 +1,462 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSI Download — le gestionnaire de téléchargement de CSI Academy</title>
-<meta name="description" content="Téléchargez plus vite, dépensez moins de data. Reprise après coupure, heures creuses, forfait respecté. En français, payable par Mobile Money. Par CSI Academy, Ouagadougou.">
-<meta property="og:title" content="CSI Download — téléchargez plus vite, dépensez moins de data">
-<meta property="og:description" content="Le gestionnaire de téléchargement pensé pour nos connexions. 15 jours d'essai Pro offerts.">
-<meta property="og:image" content="icone.png">
-<meta name="theme-color" content="#0C1513">
-<link rel="icon" href="icone.png">
+<title>CSI Download</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Site de présentation et de vente de CSI Download, le gestionnaire de téléchargement Windows de CSI Academy à Ouagadougou. Télécharge plus vite, reprend après une coupure, respecte le forfait de data, télécharge vidéos et liens MEGA. Licence Pro à 10 000 FCFA à vie, payable par Orange Money ou Moov Money. Page sombre, éditoriale, avec démo de téléchargement en direct et achat par WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-body{margin:0;background:#0C1513}
-a{color:#D9B66E}a:hover{color:#F0D394}
+/* Encre & laiton : page sombre, éditoriale. Titres Fraunces (serif chaud), texte Inter, étiquettes mono. Laiton = l'or, posé avec parcimonie ; émeraude = l'action. Mise en page désaxée, alignée à gauche, pas de gabarit centré. */
+:root{
+  --ink:#0B1310; --ink2:#101B16; --ink3:#0E1713; --card:#121E19;
+  --line:#21302A; --line-soft:#1A2621;
+  --fg:#F2F6F3; --muted:#9FAEA5; --dim:#6B7C73;
+  --forest:#2E9A66; --forest-deep:#1F6B4A; --forest-soft:#13251D;
+  --brass:#D9B66E; --brass-dim:#B2924E;
+  --bubble-me:#12463A; --bubble-them:#1A2824;
+  --ff-serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --ff-sans:"Inter",system-ui,-apple-system,sans-serif;
+  --ff-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--ff-sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--brass);text-decoration:none}
+h1,h2,h3{font-family:var(--ff-serif);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:70rem;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:500}
+.rule{height:1px;background:var(--line);border:0;margin:0}
 
-html{scroll-behavior:smooth}
-a:focus-visible{outline:2px solid #D9B66E;outline-offset:3px}
-
-@keyframes csiPulse{0%{box-shadow:0 0 0 0 rgba(127,211,166,.55)}70%{box-shadow:0 0 0 7px rgba(127,211,166,0)}100%{box-shadow:0 0 0 0 rgba(127,211,166,0)}}
-@keyframes csiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes csiRise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+/* keyframes des démos */
+@keyframes csiPulse{0%{box-shadow:0 0 0 0 rgba(90,200,140,.5)}70%{box-shadow:0 0 0 7px rgba(90,200,140,0)}100%{box-shadow:0 0 0 0 rgba(90,200,140,0)}}
+@keyframes csiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes csiRise{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes csiDot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
-@keyframes csiFill{0%{transform:scaleX(.06)}100%{transform:scaleX(1)}}
+@keyframes csiFill{0%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
 @keyframes csiShimmer{0%{background-position:-160% 0}100%{background-position:260% 0}}
-@keyframes csiGlow{0%,100%{opacity:.45;transform:translate(0,0) scale(1)}50%{opacity:.8;transform:translate(0,-16px) scale(1.07)}}
-@keyframes csiBadge{0%,100%{opacity:1}50%{opacity:.5}}
-.csi-float{animation:csiFloat 6.5s ease-in-out infinite}
-.csi-pulse{animation:csiPulse 2s ease-out infinite}
-.csi-rise{animation:csiRise .55s ease both}
-.csi-dot{animation:csiDot 1.3s ease-in-out infinite}
-.csi-glow{animation:csiGlow 9s ease-in-out infinite}
-.csi-badge{animation:csiBadge 1.8s ease-in-out infinite}
-.csi-chunk{transform-origin:left center;animation:csiFill 1.8s ease-in-out infinite alternate}
-.csi-shimmer{background:linear-gradient(90deg,#B4863A,#D9B66E,#F2D79A,#D9B66E,#B4863A);background-size:200% 100%;animation:csiShimmer 2.4s linear infinite}
-@media (prefers-reduced-motion: reduce){.csi-float,.csi-pulse,.csi-rise,.csi-dot,.csi-glow,.csi-badge,.csi-chunk,.csi-shimmer{animation:none!important}}
-</style>
-</head>
-<body>
-<div style="background: #0C1513; color: #E9EEEB; font-family: Figtree, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.6">
+@keyframes csiGlow{0%,100%{opacity:.4;transform:translate(0,0) scale(1)}50%{opacity:.75;transform:translate(0,-14px) scale(1.06)}}
+.f-float{animation:csiFloat 6.5s ease-in-out infinite}
+.f-pulse{animation:csiPulse 2s ease-out infinite}
+.f-rise{animation:csiRise .55s ease both}
+.f-dot{animation:csiDot 1.3s ease-in-out infinite}
+.f-glow{animation:csiGlow 9s ease-in-out infinite}
+.f-chunk{transform-origin:left center;animation:csiFill 1.9s ease-in-out infinite alternate}
+.f-shimmer{background:linear-gradient(90deg,#B08A3E,#D9B66E,#F1D79F,#D9B66E,#B08A3E);background-size:200% 100%;animation:csiShimmer 2.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.f-float,.f-pulse,.f-rise,.f-dot,.f-glow,.f-chunk,.f-shimmer{animation:none!important}}
 
-<!-- En-tête -->
-<header style="border-bottom: 1px solid #1F2E2A">
-<div style="max-width: 1180px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#haut" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #F4F6F5">
-<svg aria-hidden="true" width="40" height="40" viewBox="0 0 64 64" style="flex-shrink: 0"><rect width="64" height="64" rx="15" fill="#0E3F33"></rect><g fill="none" stroke="#D4B26A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18 L32 30 L44 18" opacity="0.6"></path><path d="M20 30 L32 42 L44 30"></path><path d="M20 51 H44"></path></g></svg>
-<span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em">CSI Download</span>
-</a>
-<nav aria-label="Navigation" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 15px">
-<a href="#fonctions" style="color: #B8C4C0; text-decoration: none">Fonctions</a>
-<a href="#tarifs" style="color: #B8C4C0; text-decoration: none">Tarifs</a>
-<a href="#acheter" style="color: #B8C4C0; text-decoration: none">Comment acheter</a>
-<a href="#questions" style="color: #B8C4C0; text-decoration: none">Questions</a>
-<a href="#telecharger" style="background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 10px; min-height: 22px">Essayer gratuitement</a>
+/* Nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,19,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:rgba(11,19,16,.92)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:14px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mk{width:30px;height:30px;border-radius:8px;background:var(--forest-deep);color:#fff;display:grid;place-items:center;font-family:var(--ff-serif);font-weight:700;font-size:16px}
+.brand b{font-family:var(--ff-serif);font-weight:600;font-size:1.02rem}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:.92rem}
+.nav-links a:not(.btn){color:var(--muted)}
+.nav-links a:not(.btn):hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brass);color:#0B1310;font-weight:600;padding:9px 16px;border-radius:9px;font-family:var(--ff-sans)}
+.btn:hover{background:#E6C682}
+.btn-forest{background:var(--forest);color:#06120C}
+.btn-forest:hover{background:#38AE77}
+.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brass-dim);color:var(--fg)}
+@media (max-width:620px){.nav-links a:not(.btn){display:none}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden}
+.hero .g1{position:absolute;top:-80px;right:4%;width:520px;height:520px;max-width:72vw;background:radial-gradient(circle,rgba(217,182,110,.14),transparent 66%);pointer-events:none;z-index:0}
+.hero .g2{position:absolute;bottom:-160px;left:-90px;width:460px;height:460px;background:radial-gradient(circle,rgba(31,107,74,.4),transparent 68%);pointer-events:none;z-index:0;animation-delay:2s}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;padding-block:76px 64px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);line-height:1.04;letter-spacing:-.025em}
+.hero h1 .amp{color:var(--brass);font-style:italic}
+.hero .sub{margin:24px 0 0;max-width:34ch;color:var(--muted);font-size:1.12rem}
+.hero .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+.hero .fine{margin:16px 0 0;font-size:.85rem;color:var(--dim)}
+.stamp{display:inline-flex;align-items:center;gap:9px;margin-bottom:20px}
+.stamp .dot{width:7px;height:7px;border-radius:50%;background:var(--brass)}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;gap:40px;padding-block:52px 44px}.hero .sub{max-width:46ch}}
+
+/* Carte téléchargement live */
+.panel{background:linear-gradient(160deg,#15241E,#101B16);border:1px solid #27372F;border-radius:18px;padding:22px;box-shadow:0 34px 90px rgba(0,0,0,.5)}
+.panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.panel .fname{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem}
+.panel .ic{width:30px;height:30px;flex:none;border-radius:8px;background:var(--forest-deep);color:#D4B26A;display:grid;place-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#0B1310;background:var(--brass);border-radius:999px;padding:3px 10px}
+.chunks{display:flex;gap:4px;height:14px}
+.chunks>div{flex:1;background:#28382F;border-radius:3px;overflow:hidden}
+.chunks>div>div{height:100%;background:var(--brass);border-radius:3px}
+.cap{margin:10px 0 16px;font-size:.8rem;color:var(--dim)}
+.bar{height:8px;background:#0A110E;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;width:78%;border-radius:999px;transition:width .3s ease}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#0E1713;border-radius:11px;padding:12px}
+.tile .k{font-size:.72rem;color:var(--dim)}
+.tile .v{font-family:var(--ff-serif);font-weight:600;font-size:1.15rem;margin-top:2px}
+.done{margin-top:15px;display:flex;align-items:center;gap:9px;font-size:.82rem;color:#7FD3A6}
+
+/* Vérité */
+.truth{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink3)}
+.truth-in{padding-block:64px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}
+.truth .lead{font-family:var(--ff-serif);font-weight:500;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.32;max-width:30ch;color:var(--fg)}
+.truth .lead b{color:var(--brass);font-weight:600}
+.truth .side{font-size:.95rem;color:var(--muted);border-left:2px solid var(--brass-dim);padding-left:20px;max-width:34ch}
+@media (max-width:760px){.truth-in{grid-template-columns:1fr;gap:26px}.truth .side{border-left:none;border-top:2px solid var(--brass-dim);padding-left:0;padding-top:18px}}
+
+/* Fonctions — lignes éditoriales */
+section{padding-block:72px}
+.sec-top{max-width:40ch;margin-bottom:40px}
+.sec-top h2{font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.1;margin-top:10px}
+.sec-top p{color:var(--muted);margin:.7rem 0 0}
+.feats{display:flex;flex-direction:column}
+.feat{display:grid;grid-template-columns:.9fr 2.1fr;gap:34px;padding-block:26px;border-top:1px solid var(--line)}
+.feat:last-child{border-bottom:1px solid var(--line)}
+.feat h3{font-size:1.3rem;display:flex;align-items:baseline;gap:12px}
+.feat h3 .no{font-family:var(--ff-mono);font-size:.78rem;color:var(--brass);font-weight:500}
+.feat p{margin:0;color:var(--muted);font-size:1.02rem;max-width:46ch}
+.feat p b{color:var(--fg);font-weight:600}
+@media (max-width:720px){.feat{grid-template-columns:1fr;gap:10px;padding-block:22px}}
+
+/* Tarifs */
+.pricing{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.price{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.price.hot{border-color:var(--brass-dim);background:linear-gradient(180deg,#16211B,#101A15)}
+.price .tag{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);height:1rem}
+.price h3{font-size:1.3rem;margin:12px 0 2px}
+.price .amt{font-family:var(--ff-serif);font-weight:700;font-size:2.4rem;line-height:1;margin:12px 0 4px}
+.price .amt small{font-family:var(--ff-sans);font-size:.9rem;font-weight:500;color:var(--dim)}
+.price .who{color:var(--muted);font-size:.9rem;min-height:2.4em}
+.price ul{list-style:none;margin:16px 0 22px;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
+.price li{display:flex;gap:9px;font-size:.92rem;color:var(--muted)}
+.price li svg{flex:none;margin-top:3px;color:var(--forest)}
+.price .act{margin-top:auto}
+@media (max-width:820px){.prices{grid-template-columns:1fr;max-width:28rem}}
+
+/* Acheter */
+.buy{overflow:hidden;position:relative}
+.buy .gl{position:absolute;top:-100px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(217,182,110,.1),transparent 68%);pointer-events:none}
+.buy-grid{position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-top:36px}
+.steps{flex:1 1 420px;min-width:0}
+.step{display:flex;gap:18px}
+.step .rail{display:flex;flex-direction:column;align-items:center}
+.step .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--brass);color:#0B1310;font-family:var(--ff-serif);font-weight:700;font-size:16px;display:grid;place-items:center}
+.step .line{flex:1;width:2px;background:linear-gradient(var(--brass),#2a3a34);margin:8px 0;border-radius:2px}
+.step .body{padding-bottom:28px}
+.step h3{font-size:1.12rem;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:.96rem}
+.mm{margin-top:12px;display:flex;flex-wrap:wrap;gap:9px}
+.mm span{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;border-radius:999px;padding:5px 12px}
+.mm .om{color:#F2B079;background:rgba(245,130,31,.12);border:1px solid rgba(245,130,31,.28)}
+.mm .mo{color:#86B2F2;background:rgba(30,111,232,.12);border:1px solid rgba(30,111,232,.28)}
+.mm .dt{width:8px;height:8px;border-radius:50%}
+
+/* Téléphone */
+.phone{flex:1 1 300px;min-width:0;display:flex;justify-content:center}
+.phone .dev{width:300px;max-width:100%;background:#080E0B;border:1px solid #27372F;border-radius:40px;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.phone .scr{background:#0C1511;border-radius:30px;overflow:hidden}
+.phone .notch{height:26px;display:grid;place-items:center}
+.phone .notch span{width:88px;height:6px;background:#1A2822;border-radius:999px}
+.phone .hd{display:flex;align-items:center;gap:11px;padding:10px 14px;background:#11201A;border-bottom:1px solid #1C2A24}
+.phone .av{width:36px;height:36px;border-radius:50%;background:var(--forest-deep);color:#D4B26A;display:grid;place-items:center;font-family:var(--ff-serif);font-weight:700}
+.phone .on{display:flex;align-items:center;gap:6px;font-size:.72rem;color:#7FD3A6}
+.phone .chat{padding:14px 12px 16px;display:flex;flex-direction:column;gap:9px}
+.day{align-self:center;font-size:.68rem;color:#64756C;background:#14211B;border-radius:999px;padding:3px 11px;margin-bottom:2px}
+.msg{max-width:82%;font-size:.84rem;border-radius:14px;padding:8px 11px;line-height:1.4}
+.me{align-self:flex-end;background:var(--bubble-me);color:#ECF3EF;border-radius:14px 14px 4px 14px}
+.them{align-self:flex-start;background:var(--bubble-them);color:#E9EEEB;border-radius:14px 14px 14px 4px}
+.pay{align-self:flex-end;background:var(--bubble-me);border-radius:14px 14px 4px 14px;padding:7px;max-width:82%}
+.pay .in{display:flex;align-items:center;gap:9px;background:rgba(245,130,31,.16);border-radius:10px;padding:8px 10px}
+.pay .sq{width:30px;height:30px;flex:none;border-radius:8px;background:#F5821F;display:grid;place-items:center}
+.pay .amt{font-family:var(--ff-serif);font-weight:700;font-size:15px;color:#fff}
+.key{font-family:var(--ff-mono);letter-spacing:1.3px;font-size:13px;color:var(--brass)}
+.typing{align-self:flex-start;display:flex;gap:4px;background:var(--bubble-them);border-radius:14px;padding:10px 13px;margin-top:1px}
+.typing span{width:6px;height:6px;border-radius:50%;background:#8FA19B}
+
+/* Questions */
+.q{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:36px}
+.q .item{border-top:1px solid var(--line);padding-top:18px}
+.q h3{font-size:1.08rem;margin-bottom:7px}
+.q p{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.q{grid-template-columns:1fr;gap:4px}}
+
+/* Télécharger */
+.get{text-align:center;border-top:1px solid var(--line);background:var(--ink3)}
+.get h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;max-width:18ch;margin:0 auto}
+.get p.s{color:var(--muted);margin:16px auto 0;max-width:40ch}
+.get .act{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.get .note{font-size:.84rem;color:var(--dim);max-width:44ch}
+.get .note b{color:var(--muted);font-weight:600}
+.big{font-size:1.1rem;padding:16px 30px;border-radius:13px}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding-block:40px 48px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.foot .l{display:flex;align-items:center;gap:11px}
+.foot small{color:var(--dim);font-size:.82rem;line-height:1.6}
+.foot .wa{color:var(--fg);font-weight:600}
+</style>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand"><span class="mk">C</span><b>CSI&#8201;Download</b></div>
+    <div class="nav-links">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#acheter">Acheter</a>
+      <a class="btn" href="#telecharger">Essayer</a>
+    </div>
+  </div>
 </nav>
-</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="g1 f-glow"></div>
+  <div class="g2 f-glow"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="stamp eyebrow"><span class="dot"></span>Fait à Ouagadougou · CSI Academy</span>
+      <h1>Télécharger vite, sans y laisser tout son <span class="amp">forfait</span>.</h1>
+      <p class="sub">CSI Download découpe chaque fichier pour aller plus vite, repart tout seul quand la connexion saute, et vous laisse choisir quand dépenser votre data. En français, payable par Mobile Money.</p>
+      <div class="cta">
+        <a class="btn btn-forest big" href="#telecharger">Télécharger — essai 15 jours</a>
+        <a class="btn btn-ghost" href="#tarifs">Voir les tarifs</a>
+      </div>
+      <p class="fine">Windows 10 et 11 · Extension Chrome, Edge et Firefox · 0 F pendant 15 jours</p>
+    </div>
+
+    <!-- carte téléchargement live -->
+    <div class="panel f-float" role="img" aria-label="Aperçu de CSI Download pendant un téléchargement">
+      <div class="top">
+        <span class="fname"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 8 6 4-6 4V8z"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></span>Formation_cyber_3.mp4</span>
+        <span class="badge"><span style="width:6px;height:6px;border-radius:50%;background:#0B1310"></span>En cours</span>
+      </div>
+      <div class="chunks">
+        <div><div class="f-chunk" style="animation-duration:1.6s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.1s;animation-delay:.25s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:1.8s;animation-delay:.5s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.4s;animation-delay:.15s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:1.9s;animation-delay:.6s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.2s;animation-delay:.35s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:1.7s;animation-delay:.7s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.3s;animation-delay:.45s"></div></div>
+      </div>
+      <p class="cap">8 connexions en même temps — une qui se libère aide aussitôt la plus lente.</p>
+      <div class="bar"><div id="bar" class="f-shimmer" style="width:78%"></div></div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Vitesse</div><div class="v"><span id="spd">3,8</span> <small style="font-family:var(--ff-sans);font-size:.75rem;color:var(--dim)">Mo/s</small></div></div>
+        <div class="tile"><div class="k">Reçu</div><div class="v"><span id="pct">78</span> %</div></div>
+        <div class="tile"><div class="k">Aujourd'hui</div><div class="v">320 <small style="font-family:var(--ff-sans);font-size:.75rem;color:var(--dim)">Mo</small></div></div>
+      </div>
+      <div class="done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rapport_annuel.pdf terminé · aucune menace</div>
+    </div>
+  </div>
 </header>
 
-<!-- Accroche -->
-<section id="haut" style="position: relative; overflow: hidden">
-<div class="csi-glow" style="position: absolute; top: -60px; right: 6%; width: 540px; height: 540px; max-width: 70vw; background: radial-gradient(circle, rgba(217,182,110,0.16), transparent 66%); pointer-events: none; z-index: 0"></div>
-<div class="csi-glow" style="position: absolute; bottom: -120px; left: -80px; width: 460px; height: 460px; background: radial-gradient(circle, rgba(14,63,51,0.5), transparent 68%); pointer-events: none; z-index: 0; animation-delay: 2s"></div>
-<div style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 460px; min-width: 0">
-<p style="margin: 0 0 18px; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E; border: 1px solid #3A3423; border-radius: 999px; padding: 6px 14px"><span class="csi-pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #D9B66E"></span>Fait à Ouagadougou · par CSI Academy</p>
-<h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(38px, 5.2vw, 64px); line-height: 1.06; letter-spacing: -0.025em; color: #F4F6F5">Téléchargez plus vite.<br><span style="color: #D9B66E">Dépensez moins de data.</span></h1>
-<p style="margin: 24px 0 0; font-size: 19px; color: #B8C4C0; max-width: 560px">Le gestionnaire de téléchargement pensé pour nos connexions : il découpe chaque fichier pour aller plus vite, reprend tout seul après une coupure et respecte votre forfait. En français, payable par Mobile Money.</p>
-<div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#telecharger" style="background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; font-size: 17px; padding: 15px 26px; border-radius: 12px">Télécharger gratuitement</a>
-<a href="#tarifs" style="color: #F4F6F5; text-decoration: none; font-weight: 600; font-size: 17px; padding: 14px 24px; border-radius: 12px; border: 1px solid #34453F">Voir les tarifs</a>
-</div>
-<p style="margin: 18px 0 0; font-size: 14px; color: #8FA19B">15 jours d'essai Pro offerts · Windows 10 et 11 · Extension Chrome, Edge et Firefox</p>
-</div>
-
-<!-- Aperçu du logiciel : un téléchargement qui avance en direct -->
-<div aria-label="Aperçu de CSI Download pendant un téléchargement" role="img" class="csi-float" style="flex: 1 1 420px; min-width: 0; background: linear-gradient(160deg, #15241F, #111D1A); border: 1px solid #28382F; border-radius: 18px; padding: 22px; box-shadow: 0 34px 90px rgba(0,0,0,0.45)">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px">
-<span style="display: inline-flex; align-items: center; gap: 10px; font-family: Sora, sans-serif; font-weight: 600; font-size: 15px; color: #F4F6F5"><span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: #0E3F33; color: #D4B26A; display: inline-flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 8 6 4-6 4V8z"></path><rect x="3" y="4" width="18" height="16" rx="2"></rect></svg></span>Formation_module3.mp4</span>
-<span class="csi-badge" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #0C1513; background: #D9B66E; border-radius: 999px; padding: 3px 11px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #0C1513"></span>En cours</span>
-</div>
-<div style="display: flex; gap: 4px; height: 14px">
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.6s; animation-delay: 0s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.1s; animation-delay: .25s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.8s; animation-delay: .5s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.4s; animation-delay: .15s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.9s; animation-delay: .6s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.2s; animation-delay: .35s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 1.7s; animation-delay: .7s"></div></div>
-<div style="flex: 1; background: #27382F; border-radius: 3px; overflow: hidden"><div class="csi-chunk" style="height: 100%; background: #D9B66E; border-radius: 3px; animation-duration: 2.3s; animation-delay: .45s"></div></div>
-</div>
-<p style="margin: 10px 0 16px; font-size: 13px; color: #8FA19B">8 connexions en même temps · une connexion libre aide aussitôt la plus lente</p>
-<div style="height: 8px; background: #0C1513; border-radius: 999px; overflow: hidden; margin-bottom: 20px"><div id="csi-bar" class="csi-shimmer" style="height: 100%; width: 78%; border-radius: 999px; transition: width .3s ease"></div></div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
-<div style="background: #0F1A17; border-radius: 12px; padding: 14px">
-<div style="font-size: 12px; color: #8FA19B">Vitesse</div>
-<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5"><span id="csi-speed">3,8</span> Mo/s</div>
-</div>
-<div style="background: #0F1A17; border-radius: 12px; padding: 14px">
-<div style="font-size: 12px; color: #8FA19B">Reçu</div>
-<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5"><span id="csi-pct">78</span> %</div>
-</div>
-<div style="background: #0F1A17; border-radius: 12px; padding: 14px">
-<div style="font-size: 12px; color: #8FA19B">Aujourd'hui</div>
-<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">320 Mo / 1 Go</div>
-</div>
-</div>
-<div style="margin-top: 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #7FD3A6">
-<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
-<span>Rapport_annuel.pdf terminé · aucune menace détectée</span>
-</div>
-</div>
-</div>
+<!-- LA VÉRITÉ -->
+<section class="truth" style="padding:0">
+  <div class="wrap truth-in">
+    <p class="lead">Ici, une connexion, ça se mérite. Le fichier plante à 80 %, et ce sont deux gigas repartis à <b>zéro</b>.</p>
+    <p class="side">Le bon logiciel pour ça, IDM, se paie par carte Visa — que presque personne n'a. Alors on installe un crack, et avec lui, souvent, un virus. On a fait CSI Download pour sortir de là : propre, en français, et payable comme on paie vraiment, par Mobile Money.</p>
+  </div>
 </section>
 
-<!-- Fonctions -->
-<section id="fonctions" style="background: #0F1A17; border-top: 1px solid #1F2E2A; border-bottom: 1px solid #1F2E2A">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E">Ce qu'il fait pour vous</p>
-<h2 style="margin: 10px 0 48px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5; max-width: 760px">Tout ce qu'il faut quand la connexion est lente, chère ou coupe souvent.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Accélération</h3>
-<p style="margin: 0; color: #B8C4C0">Chaque fichier est découpé en morceaux téléchargés en même temps, jusqu'à 16 connexions. Celle qui finit aide la plus lente.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Reprise après coupure</h3>
-<p style="margin: 0; color: #B8C4C0">Coupure de courant, réseau qui tombe, ordinateur éteint : le téléchargement repart exactement où il s'était arrêté.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"></path><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Économie de données</h3>
-<p style="margin: 0; color: #B8C4C0">Un plafond par jour, une pause automatique quand le forfait du mois est épuisé, et le compte exact de ce que vous consommez.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Heures creuses</h3>
-<p style="margin: 0; color: #B8C4C0">Programmez vos gros fichiers la nuit, jour par jour : la nuit en semaine, toute la journée le week-end. Il s'occupe du reste.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 9h18"></path><path d="M8 21h8"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Relié au navigateur</h3>
-<p style="margin: 0; color: #B8C4C0">Extension Chrome, Edge et Firefox : vos téléchargements passent par CSI Download, même sur les sites où vous êtes connecté.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Fichiers vérifiés</h3>
-<p style="margin: 0; color: #B8C4C0">Chaque fichier terminé passe à l'antivirus de Windows. Les archives .zip se décompressent toutes seules, après l'analyse.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Vidéos en un clic</h3>
-<p style="margin: 0; color: #B8C4C0">Un bouton apparaît sur les vidéos de vos cours en ligne : choisissez la qualité, CSI Download s'occupe du reste. Uniquement les vidéos dont vous avez les droits.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h10"></path><path d="M4 18h6"></path><circle cx="18" cy="16" r="3"></circle></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Files, séries et aspirateur</h3>
-<p style="margin: 0; color: #B8C4C0">Une file « Nuit » pour les gros fichiers, des séries numérotées (cours_[01-40].pdf) et l'aspirateur qui récupère tous les supports d'une page.</p>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 16px; padding: 26px">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9B66E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-<h3 style="margin: 14px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Sécurité sérieuse</h3>
-<p style="margin: 0; color: #B8C4C0">Mots de passe chiffrés par Windows, extension associée et signée, mises à jour signées par CSI Academy : personne ne peut se faire passer pour nous.</p>
-</div>
-
-</div>
-</div>
+<!-- FONCTIONS -->
+<section id="fonctions">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="eyebrow">Ce qu'il fait</span>
+      <h2>Pensé pour nos connexions, pas pour un bureau à fibre.</h2>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <h3><span class="no">01</span>Plus vite</h3>
+        <p>Il coupe chaque fichier en plusieurs morceaux tirés <b>en même temps</b>. Un gros téléchargement se termine en une fraction du temps habituel.</p>
+      </div>
+      <div class="feat">
+        <h3><span class="no">02</span>Il repart seul</h3>
+        <p>Le courant saute, la connexion tombe, vous fermez le PC ? Il <b>reprend où il s'était arrêté</b> — jamais depuis le début.</p>
+      </div>
+      <div class="feat">
+        <h3><span class="no">03</span>Il respecte votre forfait</h3>
+        <p>Programmez les gros fichiers pour la nuit, voyez quand vous êtes en <b>données mobiles</b>, posez un plafond. C'est vous qui décidez quand la data part.</p>
+      </div>
+      <div class="feat">
+        <h3><span class="no">04</span>Vidéos, MEGA, liens de partage</h3>
+        <p>YouTube, Facebook, les liens <b>MEGA</b>, Smash, WeTransfer, Google Drive… il les transforme en un vrai fichier sur votre disque.</p>
+      </div>
+      <div class="feat">
+        <h3><span class="no">05</span>Propre</h3>
+        <p>Chaque fichier passe à l'<b>antivirus Windows</b> en arrivant. Pas de crack douteux, pas de mauvaise surprise sur vos postes.</p>
+      </div>
+      <div class="feat">
+        <h3><span class="no">06</span>En français, et on répond</h3>
+        <p>Une question, un souci ? Vous écrivez sur <b>WhatsApp</b>, et c'est une personne à Ouaga qui répond — pas un robot à l'autre bout du monde.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Pensé pour chez nous -->
-<section style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div style="flex: 1 1 380px; min-width: 0">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E">Pensé pour chez nous</p>
-<h2 style="margin: 10px 0 0; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5">Pas une traduction. Un outil fait ici, pour nos réalités.</h2>
-</div>
-<ul style="flex: 1 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">
-<li style="display: flex; gap: 14px"><span style="color: #D9B66E; font-weight: 700">01</span><span style="color: #B8C4C0"><strong style="color: #F4F6F5">Entièrement en français</strong>, du logiciel au guide d'utilisation.</span></li>
-<li style="display: flex; gap: 14px"><span style="color: #D9B66E; font-weight: 700">02</span><span style="color: #B8C4C0"><strong style="color: #F4F6F5">Payable en FCFA</strong> par Mobile Money, sans carte bancaire.</span></li>
-<li style="display: flex; gap: 14px"><span style="color: #D9B66E; font-weight: 700">03</span><span style="color: #B8C4C0"><strong style="color: #F4F6F5">Conçu pour les forfaits</strong> : plafond par jour, heures creuses, alerte à 80 % du forfait.</span></li>
-<li style="display: flex; gap: 14px"><span style="color: #D9B66E; font-weight: 700">04</span><span style="color: #B8C4C0"><strong style="color: #F4F6F5">Une assistance qui répond</strong>, à Ouagadougou, par WhatsApp.</span></li>
-</ul>
+<!-- TARIFS -->
+<section id="tarifs" class="pricing">
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="eyebrow">Tarifs</span>
+      <h2>Un prix, une fois. Pas d'abonnement.</h2>
+      <p>Commencez gratuitement : la version Pro est offerte pendant 15 jours, le temps de voir la différence sur vos propres téléchargements.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <div class="tag">Essai</div>
+        <h3>Gratuit</h3>
+        <div class="amt">0 <small>FCFA · 15 jours</small></div>
+        <p class="who">Pour tout le monde, à l'installation.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Toutes les fonctions Pro</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sans carte, sans engagement</li>
+        </ul>
+        <a class="btn btn-ghost act" href="#telecharger">Télécharger</a>
+      </div>
+      <div class="price hot">
+        <div class="tag">Le plus pris</div>
+        <h3>Pro</h3>
+        <div class="amt">10 000 <small>FCFA · à vie</small></div>
+        <p class="who">Une personne, un ordinateur.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vitesse maximale, sans limite</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vidéos, MEGA, liens de partage</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mises à jour et support inclus</li>
+        </ul>
+        <a class="btn act" href="#acheter">Acheter la version Pro</a>
+      </div>
+      <div class="price">
+        <div class="tag">Pour un parc</div>
+        <h3>Établissement</h3>
+        <div class="amt">50 000 <small>FCFA · 10 postes</small></div>
+        <p class="who">École, cybercafé, entreprise.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tout le Pro, sur 10 postes</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Support prioritaire</li>
+        </ul>
+        <a class="btn btn-ghost act" href="https://wa.me/22676129463?text=Bonjour%2C%20je%20souhaite%20une%20licence%20%C3%89tablissement%20CSI%20Download.">Commander par WhatsApp</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Tarifs -->
-<section id="tarifs" style="background: #0F1A17; border-top: 1px solid #1F2E2A; border-bottom: 1px solid #1F2E2A">
-<div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px">
-<p style="margin: 0; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E">Tarifs</p>
-<h2 style="margin: 10px auto 12px; text-align: center; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5">Un seul paiement. Pas d'abonnement.</h2>
-<p style="margin: 0 auto 48px; text-align: center; color: #B8C4C0; max-width: 620px">Commencez gratuitement : la version Pro est offerte pendant 15 jours à l'installation.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: stretch">
+<!-- ACHETER -->
+<section id="acheter" class="buy">
+  <div class="gl"></div>
+  <div class="wrap">
+    <div class="sec-top">
+      <span class="eyebrow">Comment acheter</span>
+      <h2>Cinq minutes, par Mobile Money.</h2>
+      <p>Du lundi au samedi, depuis Ouaga. En face de vous, une personne sur WhatsApp — pas un formulaire.</p>
+    </div>
+    <div class="buy-grid">
+      <div class="steps">
+        <div class="step">
+          <div class="rail"><span class="num">1</span><span class="line"></span></div>
+          <div class="body">
+            <h3>Notez votre code poste</h3>
+            <p>Dans CSI Download : <b style="color:var(--fg)">Réglages ▸ Licence</b>. Un code s'affiche, par exemple <span class="key">H2YC-GZUP</span>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><span class="num">2</span><span class="line"></span></div>
+          <div class="body">
+            <h3>Payez, puis envoyez la preuve</h3>
+            <p>10 000 F au <b style="color:var(--fg);white-space:nowrap">+226 66 49 32 31</b>, puis envoyez la capture + votre code poste sur WhatsApp.</p>
+            <div class="mm">
+              <span class="om"><span class="dt" style="background:#F5821F"></span>Orange Money</span>
+              <span class="mo"><span class="dt" style="background:#1E6FE8"></span>Moov Money</span>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><span class="num">3</span></div>
+          <div class="body">
+            <h3>Collez votre clé</h3>
+            <p>On vous renvoie votre clé. Vous la collez dans <b style="color:var(--fg)">Réglages ▸ Licence</b>, vous cliquez sur <b style="color:var(--fg)">Activer</b>. C'est fait, à vie.</p>
+          </div>
+        </div>
+      </div>
 
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 18px; padding: 30px; display: flex; flex-direction: column">
-<h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Gratuit</h3>
-<p style="margin: 6px 0 18px; color: #8FA19B; font-size: 15px">Pour découvrir</p>
-<p style="margin: 0 0 22px; font-family: Sora, sans-serif; font-weight: 700; font-size: 40px; color: #F4F6F5; line-height: 1">0 <span style="font-size: 18px; color: #8FA19B">FCFA</span></p>
-<ul style="margin: 0 0 28px; padding: 0 0 0 20px; color: #B8C4C0; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
-<li>4 connexions par fichier</li>
-<li>2 téléchargements à la fois</li>
-<li>Reprise après coupure</li>
-<li>Extension navigateur</li>
-<li>Antivirus et statistiques</li>
-</ul>
-<a href="#telecharger" style="text-align: center; color: #F4F6F5; text-decoration: none; font-weight: 600; padding: 13px 20px; border-radius: 12px; border: 1px solid #34453F">Télécharger</a>
-</div>
-
-<div style="background: #18271F; border: 2px solid #D9B66E; border-radius: 18px; padding: 30px; display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Pro</h3>
-<span style="font-size: 12px; font-weight: 700; color: #0C1513; background: #D9B66E; border-radius: 999px; padding: 3px 10px">Le plus choisi</span>
-</div>
-<p style="margin: 6px 0 18px; color: #8FA19B; font-size: 15px">Une personne, un ordinateur</p>
-<p style="margin: 0 0 22px; font-family: Sora, sans-serif; font-weight: 700; font-size: 40px; color: #F4F6F5; line-height: 1">10 000 <span style="font-size: 18px; color: #8FA19B">FCFA · à vie</span></p>
-<ul style="margin: 0 0 28px; padding: 0 0 0 20px; color: #B8C4C0; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
-<li>Jusqu'à 16 connexions par fichier</li>
-<li>8 téléchargements à la fois</li>
-<li>Plafond par jour et pause forfait</li>
-<li>Heures creuses, jour par jour</li>
-<li>Décompression, priorités, lots</li>
-<li>Vidéos dont vous avez les droits</li>
-<li>Mises à jour incluses</li>
-</ul>
-<a href="#acheter" style="text-align: center; background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; padding: 14px 20px; border-radius: 12px">Acheter la version Pro</a>
-</div>
-
-<div style="background: #13201D; border: 1px solid #23342F; border-radius: 18px; padding: 30px; display: flex; flex-direction: column">
-<h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Établissement</h3>
-<p style="margin: 6px 0 18px; color: #8FA19B; font-size: 15px">Cybercafés, écoles, entreprises</p>
-<p style="margin: 0 0 22px; font-family: Sora, sans-serif; font-weight: 700; font-size: 40px; color: #F4F6F5; line-height: 1">50 000 <span style="font-size: 18px; color: #8FA19B">FCFA · 10 postes</span></p>
-<ul style="margin: 0 0 28px; padding: 0 0 0 20px; color: #B8C4C0; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
-<li>Toutes les fonctions Pro</li>
-<li>Une seule clé pour tous les postes</li>
-<li>Nom de l'établissement affiché</li>
-<li>Installation accompagnée</li>
-</ul>
-<a href="https://wa.me/22676129463?text=Bonjour%2C%20je%20souhaite%20une%20licence%20%C3%89tablissement%20CSI%20Download." style="text-align: center; color: #F4F6F5; text-decoration: none; font-weight: 600; padding: 13px 20px; border-radius: 12px; border: 1px solid #34453F">Commander par WhatsApp</a>
-</div>
-
-</div>
-</div>
+      <div class="phone">
+        <div class="dev f-float">
+          <div class="scr">
+            <div class="notch"><span></span></div>
+            <div class="hd">
+              <span class="av">C</span>
+              <div style="line-height:1.25"><div style="font-family:var(--ff-serif);font-weight:600;font-size:14px">CSI Download</div><div class="on"><span class="f-pulse" style="width:7px;height:7px;border-radius:50%;background:#7FD3A6"></span>en ligne</div></div>
+            </div>
+            <div class="chat">
+              <div class="day">Aujourd'hui</div>
+              <div class="msg me f-rise" style="animation-delay:.05s">Bonjour 👋 je veux la version Pro</div>
+              <div class="pay f-rise" style="animation-delay:.35s">
+                <div class="in"><span class="sq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span><div style="line-height:1.3"><div style="font-size:11px;color:#E9EEEB;opacity:.8">Orange Money · envoyé</div><div class="amt">10 000 FCFA</div></div></div>
+                <div style="text-align:right;font-size:10px;color:#A7C4B8;margin-top:4px">19:02 ✓✓</div>
+              </div>
+              <div class="msg me f-rise" style="animation-delay:.6s">Code poste : <span class="key" style="color:#FFE6B8">H2YC-GZUP</span></div>
+              <div class="msg them f-rise" style="animation-delay:.95s">Bien reçu, merci ! Voici votre clé 🔑</div>
+              <div class="msg them f-rise" style="animation-delay:1.15s"><div style="font-size:11px;color:#8FA19B;margin-bottom:3px">Clé Pro · à vie</div><span class="key">CSIP-7K2M-9QXE-H4D8</span></div>
+              <div class="msg them f-rise" style="animation-delay:1.35s">Collez-la dans Réglages ▸ Licence ✅</div>
+              <div class="typing"><span class="f-dot"></span><span class="f-dot" style="animation-delay:.2s"></span><span class="f-dot" style="animation-delay:.4s"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Comment acheter -->
-<section id="acheter" style="position: relative; overflow: hidden; border-top: 1px solid #1F2E2A">
-<div style="position: absolute; top: -120px; right: -100px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(217,182,110,0.10), transparent 68%); pointer-events: none"></div>
-<div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 88px 24px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E">Comment acheter</p>
-<h2 style="margin: 10px 0 10px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5; max-width: 720px">Payez en cinq minutes, par Mobile Money.</h2>
-<p style="margin: 0 0 52px; color: #B8C4C0; max-width: 580px; font-size: 18px">Depuis Ouagadougou, du lundi au samedi. En face de vous, une personne sur WhatsApp — pas un robot, pas un formulaire.</p>
-
-<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-
-<!-- Parcours, en frise verticale -->
-<div style="flex: 1 1 430px; min-width: 0">
-
-<div style="display: flex; gap: 20px">
-<div style="display: flex; flex-direction: column; align-items: center">
-<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #D9B66E; color: #0C1513; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">1</span>
-<span style="flex: 1; width: 2px; background: linear-gradient(#D9B66E, #2A3A34); margin: 8px 0; border-radius: 2px"></span>
-</div>
-<div style="padding-bottom: 30px">
-<h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Notez votre code poste</h3>
-<p style="margin: 0; color: #B8C4C0">Dans CSI Download : <strong style="color: #F4F6F5">Réglages ▸ Licence</strong>. Votre code s'affiche, par exemple <span style="font-family: 'Courier New', monospace; color: #D9B66E; letter-spacing: 1px">H2YC-GZUP</span>.</p>
-</div>
-</div>
-
-<div style="display: flex; gap: 20px">
-<div style="display: flex; flex-direction: column; align-items: center">
-<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #D9B66E; color: #0C1513; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">2</span>
-<span style="flex: 1; width: 2px; background: linear-gradient(#D9B66E, #2A3A34); margin: 8px 0; border-radius: 2px"></span>
-</div>
-<div style="padding-bottom: 30px">
-<h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Payez par Mobile Money</h3>
-<p style="margin: 0 0 14px; color: #B8C4C0">Au <strong style="color: #F4F6F5; white-space: nowrap">+226 66 49 32 31</strong>, puis envoyez la capture du paiement et votre code poste sur WhatsApp.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 9px; align-items: center">
-<span style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #F2B079; background: rgba(245,130,31,0.12); border: 1px solid rgba(245,130,31,0.28); border-radius: 999px; padding: 5px 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F5821F"></span>Orange Money</span>
-<span style="display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #86B2F2; background: rgba(30,111,232,0.12); border: 1px solid rgba(30,111,232,0.28); border-radius: 999px; padding: 5px 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1E6FE8"></span>Moov Money</span>
-</div>
-</div>
-</div>
-
-<div style="display: flex; gap: 20px">
-<div style="display: flex; flex-direction: column; align-items: center">
-<span style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: #D9B66E; color: #0C1513; font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center">3</span>
-</div>
-<div>
-<h3 style="margin: 6px 0 8px; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px; color: #F4F6F5">Collez votre clé</h3>
-<p style="margin: 0; color: #B8C4C0">On vous renvoie votre clé par WhatsApp. Collez-la dans <strong style="color: #F4F6F5">Réglages ▸ Licence</strong>, cliquez sur <strong style="color: #F4F6F5">Activer</strong>. C'est fait.</p>
-</div>
-</div>
-
-</div>
-
-<!-- Téléphone : l'échange qui se passe pour de vrai -->
-<div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center">
-<div class="csi-float" style="width: 310px; max-width: 100%; background: #0A1210; border: 1px solid #2A3A34; border-radius: 42px; padding: 11px; box-shadow: 0 45px 95px rgba(0,0,0,0.55)">
-<div style="background: #0E1613; border-radius: 32px; overflow: hidden">
-
-<!-- encoche -->
-<div style="height: 28px; display: flex; align-items: center; justify-content: center"><span style="width: 92px; height: 6px; background: #1C2A26; border-radius: 999px"></span></div>
-
-<!-- en-tête de la discussion -->
-<div style="display: flex; align-items: center; gap: 11px; padding: 10px 15px; background: #11201C; border-bottom: 1px solid #1E2E29">
-<span style="width: 38px; height: 38px; border-radius: 50%; background: #0E3F33; color: #D4B26A; font-family: Sora, sans-serif; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">C</span>
-<div style="line-height: 1.25">
-<div style="font-family: Sora, sans-serif; font-weight: 600; font-size: 14px; color: #F4F6F5">CSI Download</div>
-<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #7FD3A6"><span class="csi-pulse" style="width: 7px; height: 7px; border-radius: 50%; background: #7FD3A6"></span>en ligne</div>
-</div>
-</div>
-
-<!-- fil de discussion -->
-<div style="padding: 15px 13px 17px; display: flex; flex-direction: column; gap: 9px; background: #0E1613">
-<div style="align-self: center; font-size: 11px; color: #6E807A; background: #15221E; border-radius: 999px; padding: 3px 11px; margin-bottom: 2px">Aujourd'hui</div>
-
-<!-- client -->
-<div class="csi-rise" style="align-self: flex-end; max-width: 82%; background: #124A3A; color: #ECF3EF; border-radius: 14px 14px 4px 14px; padding: 8px 11px; font-size: 13.5px; animation-delay: .05s">Bonjour 👋 je veux la version Pro</div>
-
-<!-- preuve de paiement -->
-<div class="csi-rise" style="align-self: flex-end; max-width: 82%; background: #124A3A; border-radius: 14px 14px 4px 14px; padding: 7px; animation-delay: .35s">
-<div style="display: flex; align-items: center; gap: 9px; background: rgba(245,130,31,0.16); border-radius: 10px; padding: 8px 10px">
-<span style="width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: #F5821F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0C1513" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg></span>
-<div style="line-height: 1.3"><div style="font-size: 11px; color: #E9EEEB; opacity: .8">Orange Money · envoyé</div><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 15px; color: #FFFFFF">10 000 FCFA</div></div>
-</div>
-<div style="text-align: right; font-size: 10px; color: #A7C4B8; margin-top: 4px">19:02 ✓✓</div>
-</div>
-
-<!-- code poste -->
-<div class="csi-rise" style="align-self: flex-end; max-width: 82%; background: #124A3A; color: #ECF3EF; border-radius: 14px 14px 4px 14px; padding: 8px 11px; font-size: 13.5px; animation-delay: .6s">Mon code poste : <span style="font-family: 'Courier New', monospace; letter-spacing: 1px; color: #FFE6B8">H2YC-GZUP</span></div>
-
-<!-- CSI répond -->
-<div class="csi-rise" style="align-self: flex-start; max-width: 82%; background: #1B2A26; color: #E9EEEB; border-radius: 14px 14px 14px 4px; padding: 8px 11px; font-size: 13.5px; animation-delay: .95s">Bien reçu, merci ! Voici votre clé 🔑</div>
-
-<div class="csi-rise" style="align-self: flex-start; max-width: 82%; background: #1B2A26; border-radius: 14px 14px 14px 4px; padding: 9px 11px; animation-delay: 1.15s">
-<div style="font-size: 11px; color: #8FA19B; margin-bottom: 3px">Votre clé Pro · à vie</div>
-<div style="font-family: 'Courier New', monospace; letter-spacing: 1.5px; font-size: 14px; color: #D9B66E">CSIP-7K2M-9QXE-H4D8</div>
-</div>
-
-<div class="csi-rise" style="align-self: flex-start; max-width: 82%; background: #1B2A26; color: #E9EEEB; border-radius: 14px 14px 14px 4px; padding: 8px 11px; font-size: 13.5px; animation-delay: 1.35s">Collez-la dans Réglages ▸ Licence ✅</div>
-
-<!-- en train d'écrire -->
-<div style="align-self: flex-start; display: flex; align-items: center; gap: 4px; background: #1B2A26; border-radius: 14px; padding: 10px 13px; margin-top: 1px">
-<span class="csi-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8FA19B"></span>
-<span class="csi-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8FA19B; animation-delay: .2s"></span>
-<span class="csi-dot" style="width: 6px; height: 6px; border-radius: 50%; background: #8FA19B; animation-delay: .4s"></span>
-</div>
-</div>
-
-</div>
-</div>
-</div>
-
-</div>
-
-<!-- Bandeau : une question -->
-<div style="margin-top: 52px; background: linear-gradient(135deg, #16251F, #13201D); border: 1px solid #2A3A34; border-radius: 18px; padding: 26px 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
-<div>
-<p style="margin: 0 0 4px; font-family: Sora, sans-serif; font-weight: 600; font-size: 19px; color: #F4F6F5">Une question avant d'acheter ?</p>
-<p style="margin: 0; color: #B8C4C0; font-size: 15px">On répond vite, en français, depuis Ouaga.</p>
-</div>
-<a href="https://wa.me/22676129463?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20CSI%20Download." style="display: inline-flex; align-items: center; gap: 9px; background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0C1513"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.8.8.8-2.7-.2-.3A8 8 0 0 1 12 4zm4.6 10.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.1-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.7.7-.9 1.7-.5 2.8a9 9 0 0 0 4.7 4.4c1.3.5 2.3.4 3-.1.4-.3.7-.8.8-1.2.1-.3.1-.6 0-.7l-.2-.1z"></path></svg>WhatsApp +226 76 12 94 63</a>
-</div>
-
-</div>
+<!-- QUESTIONS -->
+<section id="questions" style="background:var(--ink2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-top"><span class="eyebrow">Questions</span><h2>Ce qu'on nous demande le plus.</h2></div>
+    <div class="q">
+      <div class="item"><h3>L'essai est vraiment gratuit ?</h3><p>Oui, 15 jours, sans carte et sans engagement. À la fin, le logiciel repasse en version gratuite — qui accélère déjà vos téléchargements.</p></div>
+      <div class="item"><h3>Je paie comment ?</h3><p>Par Orange Money ou Moov Money. Vous envoyez la preuve sur WhatsApp, on vous renvoie votre clé. Aucune carte bancaire.</p></div>
+      <div class="item"><h3>Un seul paiement, vraiment à vie ?</h3><p>Oui. 10 000 FCFA une fois, pour cet ordinateur, pour toujours. Les mises à jour sont comprises.</p></div>
+      <div class="item"><h3>Et sur plusieurs postes ?</h3><p>L'offre Établissement couvre 10 postes pour 50 000 FCFA — pensée pour les écoles, cybercafés et entreprises.</p></div>
+      <div class="item"><h3>Ça marche sur mon PC ?</h3><p>Windows 10 et 11. Une extension pour Chrome, Edge et Firefox capte les liens au passage.</p></div>
+      <div class="item"><h3>Les vidéos, c'est légal ?</h3><p>Téléchargez les vidéos dont vous avez les droits : vos cours, vos contenus, ceux sous licence libre ou avec l'accord de l'auteur.</p></div>
+    </div>
+  </div>
 </section>
 
-<!-- Questions -->
-<section id="questions" style="background: #0F1A17; border-top: 1px solid #1F2E2A">
-<div style="max-width: 860px; margin: 0 auto; padding: 88px 24px">
-<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #D9B66E">Questions fréquentes</p>
-<h2 style="margin: 10px 0 36px; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: #F4F6F5">Vous vous demandez peut-être…</h2>
-<div style="display: flex; flex-direction: column">
-<div style="border-top: 1px solid #23342F; padding: 22px 0">
-<h3 style="margin: 0 0 6px; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; color: #F4F6F5">Est-ce que je peux vraiment l'utiliser gratuitement ?</h3>
-<p style="margin: 0; color: #B8C4C0">Oui, sans limite de durée. La version gratuite accélère déjà vos téléchargements et les reprend après une coupure. La version Pro ajoute plus de vitesse et l'économie de données.</p>
-</div>
-<div style="border-top: 1px solid #23342F; padding: 22px 0">
-<h3 style="margin: 0 0 6px; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; color: #F4F6F5">Est-ce que ça va plus vite que ma connexion ?</h3>
-<p style="margin: 0; color: #B8C4C0">Non, rien ne dépasse la vitesse de votre ligne. CSI Download s'en rapproche au maximum, surtout quand le site limite la vitesse de chaque connexion, ce qui est fréquent.</p>
-</div>
-<div style="border-top: 1px solid #23342F; padding: 22px 0">
-<h3 style="margin: 0 0 6px; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; color: #F4F6F5">Je change d'ordinateur, je perds ma licence ?</h3>
-<p style="margin: 0; color: #B8C4C0">Non. Envoyez-nous le code poste du nouvel ordinateur, nous vous renvoyons une clé, sans frais.</p>
-</div>
-<div style="border-top: 1px solid #23342F; padding: 22px 0">
-<h3 style="margin: 0 0 6px; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; color: #F4F6F5">Mes fichiers ou mes données partent-ils ailleurs ?</h3>
-<p style="margin: 0; color: #B8C4C0">Non. Tout reste sur votre ordinateur. CSI Download ne collecte ni vos fichiers, ni vos sites, ni vos mots de passe.</p>
-</div>
-<div style="border-top: 1px solid #23342F; border-bottom: 1px solid #23342F; padding: 22px 0">
-<h3 style="margin: 0 0 6px; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px; color: #F4F6F5">Et les vidéos ?</h3>
-<p style="margin: 0; color: #B8C4C0">La version Pro télécharge les vidéos dont vous avez les droits ou l'autorisation de l'auteur : vos cours, vos contenus, ceux sous licence libre.</p>
-</div>
-</div>
-</div>
+<!-- TÉLÉCHARGER -->
+<section id="telecharger" class="get">
+  <div class="wrap">
+    <span class="eyebrow">Essai gratuit</span>
+    <h2 style="margin-top:12px">Essayez la version Pro 15 jours. Gratuitement.</h2>
+    <p class="s">Installez, testez sur vos vrais téléchargements, et voyez la différence. Vous décidez après.</p>
+    <div class="act">
+      <a class="btn btn-forest big" href="https://github.com/academycsi3-commits/csi-download/releases/download/v3.3.5/CSIDownload-Installation-3.3.5.exe">Télécharger CSI Download</a>
+      <p class="note">Si Windows affiche un bandeau bleu « Windows a protégé votre PC », cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b> — c'est normal pour un logiciel récent.</p>
+    </div>
+  </div>
 </section>
 
-<!-- Appel final -->
-<section id="telecharger" style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; text-align: center">
-<h2 style="margin: 0 auto; font-family: Sora, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.1; letter-spacing: -0.025em; color: #F4F6F5; max-width: 780px">Essayez la version Pro pendant 15 jours. Gratuitement.</h2>
-<p style="margin: 18px auto 34px; color: #B8C4C0; max-width: 560px">Aucune carte, aucun paiement pour commencer. Si elle ne vous convient pas, la version gratuite reste à vous.</p>
-<a href="https://github.com/academycsi3-commits/csi-download/releases/latest" style="display: inline-block; background: #D9B66E; color: #0C1513; text-decoration: none; font-weight: 700; font-size: 18px; padding: 17px 32px; border-radius: 12px">Télécharger CSI Download</a>
-<p style="margin: 16px 0 0; font-size: 14px; color: #8FA19B">Windows 10 et 11 · installateur officiel signé par CSI Academy</p>
-</section>
-
-<!-- Pied de page -->
-<footer style="border-top: 1px solid #1F2E2A">
-<div style="max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #8FA19B">
-<span>© 2026 CSI Academy · Ouagadougou, Burkina Faso</span>
-<span>CSI Download s'appuie sur des logiciels libres (liste dans le logiciel, « À propos et licences »).</span>
-<a href="confidentialite.html" style="color: #D9B66E; text-decoration: none">Confidentialité</a>
-</div>
+<footer>
+  <div class="wrap foot">
+    <div class="l"><span class="brand"><span class="mk">C</span></span><small><b style="color:var(--fg);font-family:var(--ff-serif)">CSI Download</b><br>Un logiciel de CSI Academy — Ouagadougou, Burkina Faso.</small></div>
+    <small>Une question avant d'acheter ?<br><a class="wa" href="https://wa.me/22676129463?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20CSI%20Download.">WhatsApp +226 76 12 94 63</a></small>
+  </div>
 </footer>
 
-</div>
 <script>
 (function(){
   try{
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var bar=document.getElementById('csi-bar'),
-        pct=document.getElementById('csi-pct'),
-        spd=document.getElementById('csi-speed');
+    var bar=document.getElementById('bar'), pct=document.getElementById('pct'), spd=document.getElementById('spd');
     if(!bar||!pct||!spd) return;
     var p=58;
     setInterval(function(){
       p += Math.random()*4 + 1.4;
-      if(p>100){ p = 12 + Math.random()*22; }   // le fichier finit, un autre démarre
+      if(p>100){ p = 12 + Math.random()*22; }
       var v=Math.round(p);
-      bar.style.width = v + '%';
-      pct.textContent = v;
-      var s = (2.6 + Math.random()*2.3);          // débit qui fluctue
-      spd.textContent = s.toFixed(1).replace('.', ',');
+      bar.style.width = v + '%'; pct.textContent = v;
+      spd.textContent = (2.6 + Math.random()*2.3).toFixed(1).replace('.', ',');
     }, 320);
   }catch(e){}
 })();
 </script>
-</body>
-</html>
