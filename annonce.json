@@ -1,9 +1,0 @@
-{
- "id": "test-demo-202612171550",
- "texte": "Test du canal d'alerte — ceci est un message de démonstration de CSI Download.",
- "niveau": "info",
- "fermable": true,
- "lien": "https://wa.me/22676129463",
- "fin": "2026-12-17",
- "signature": "1e39e6dc00a84ad0e16e9add86ec033923a75dc676714034be9a45cbf6ba8d0468fcb20ba669daa5a375214b2ef2b14d639d8e9d8da6e7cccf241e698f00aa0a"
-}
