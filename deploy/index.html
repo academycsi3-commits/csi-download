@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>document.documentElement.className+=' js';</script>
+<title>CSI Download</title>
+<meta name="description" content="CSI Download — le gestionnaire de téléchargement de CSI Academy, Ouagadougou. Plus vite grâce à 8 connexions, reprend après une coupure, respecte votre forfait, récupère vidéos et liens MEGA. Licence Pro à 10 000 FCFA à vie, par Orange Money ou Moov Money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Encre & laiton — édition 2. Page sombre et chaude : forêt profonde + laiton.
+   Titres Fraunces (serif chaud), texte Inter, étiquettes mono. Le laiton éclaire, l'émeraude agit. */
+:root{
+  --ink:#0C0D10; --ink2:#111318; --ink3:#0E0F13; --card:#15171C;
+  --line:#282B33; --line-soft:#1C1E24;
+  --fg:#F3F7F4; --muted:#A4AAB4; --dim:#6E737D;
+  --forest:#33B87B; --forest-2:#249E67; --forest-deep:#2A2D34; --forest-soft:#171A1E;
+  --brass:#E3C07A; --brass-2:#D9B66E; --brass-dim:#AD8C4C;
+  --om:#F5821F; --mo:#1E6FE8;
+  --ff-serif:"Montserrat",system-ui,-apple-system,sans-serif;
+  --ff-sans:"Montserrat",system-ui,-apple-system,sans-serif;
+  --ff-mono:"Montserrat",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--ff-sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--brass);text-decoration:none}
+h1,h2,h3{font-family:var(--ff-serif);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.02em}
+img{max-width:100%}
+.wrap{max-width:72rem;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:500}
+
+/* ---- animations ---- */
+@keyframes aurora{0%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.12)}66%{transform:translate(-30px,20px) scale(.95)}100%{transform:translate(0,0) scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+@keyframes fillpulse{0%{transform:scaleX(.1)}100%{transform:scaleX(1)}}
+@keyframes shimmer{0%{background-position:-160% 0}100%{background-position:260% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(51,184,123,.45)}70%{box-shadow:0 0 0 8px rgba(51,184,123,0)}100%{box-shadow:0 0 0 0 rgba(51,184,123,0)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes grow{to{width:var(--w)}}
+.f-float{animation:float 6.5s ease-in-out infinite}
+.f-pulse{animation:pulse 2s ease-out infinite}
+.f-dot{animation:dot 1.3s ease-in-out infinite}
+.f-chunk{transform-origin:left center;animation:fillpulse 1.9s ease-in-out infinite alternate}
+.f-shimmer{background:linear-gradient(90deg,#B08A3E,#E3C07A,#F6E2B4,#E3C07A,#B08A3E);background-size:200% 100%;animation:shimmer 2.4s linear infinite}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.js .reveal{opacity:0;transform:translateY(18px)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1!important;transform:none!important}}
+
+/* ---- nav ---- */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(9,19,15,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:rgba(9,19,15,.92)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:13px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mk{width:34px;height:34px;flex:none;border-radius:9px;background:var(--forest-deep);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(227,192,122,.25)}
+.brand b{font-family:var(--ff-serif);font-weight:600;font-size:1.06rem}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:.92rem}
+.nav-links a:not(.btn){color:var(--muted)}
+.nav-links a:not(.btn):hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--brass);color:#0B1310;font-weight:600;padding:10px 17px;border-radius:10px;font-family:var(--ff-sans);border:0;cursor:pointer;transition:transform .12s ease,background .15s ease,box-shadow .15s ease;line-height:1.1}
+.btn:hover{background:#EFCE8E;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-forest{background:var(--forest);color:#06120C;box-shadow:0 10px 26px rgba(51,184,123,.22)}
+.btn-forest:hover{background:#43C98B}
+.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brass-dim)}
+@media (max-width:640px){.nav-links a:not(.btn){display:none}}
+
+/* ---- hero ---- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.aur{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:-1}
+.aur.a1{top:-120px;right:-40px;width:560px;height:560px;max-width:84vw;background:radial-gradient(circle,rgba(227,192,122,.20),transparent 62%);animation:aurora 16s ease-in-out infinite}
+.aur.a2{bottom:-200px;left:-120px;width:560px;height:560px;background:radial-gradient(circle,rgba(175,140,80,.16),transparent 64%);animation:aurora 20s ease-in-out infinite reverse}
+.aur.a3{top:30%;left:38%;width:320px;height:320px;background:radial-gradient(circle,rgba(255,255,255,.045),transparent 66%);animation:aurora 24s ease-in-out infinite}
+.hero-in{position:relative;display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;padding-block:72px 60px}
+.stamp{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px}
+.stamp .d{width:7px;height:7px;border-radius:50%;background:var(--brass)}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.1rem);line-height:1.04;letter-spacing:-.035em;font-weight:800}
+.hero h1 .hl{color:var(--brass)}
+.hero .sub{margin:24px 0 0;max-width:36ch;color:var(--muted);font-size:1.13rem}
+.hero .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+.hero .fine{margin:18px 0 0;font-size:.85rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 16px}
+.hero .fine span{display:inline-flex;align-items:center;gap:7px}
+.hero .fine svg{color:var(--forest)}
+@media (max-width:880px){.hero-in{grid-template-columns:1fr;gap:40px;padding-block:52px 44px}.hero .sub{max-width:48ch}}
+
+/* panneau live */
+.panel{background:linear-gradient(162deg,#181A20,#111318);border:1px solid #2A2D34;border-radius:20px;padding:22px;box-shadow:0 40px 100px rgba(0,0,0,.55)}
+.panel .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}
+.panel .fname{display:inline-flex;align-items:center;gap:11px;font-weight:600;font-size:.95rem;min-width:0}
+.panel .fname span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel .ic{width:32px;height:32px;flex:none;border-radius:9px;background:var(--forest-deep);color:#E3C07A;display:grid;place-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#0B1310;background:var(--brass);border-radius:999px;padding:4px 11px;flex:none}
+.chunks{display:flex;gap:4px;height:15px}
+.chunks>div{flex:1;background:#2A2D34;border-radius:3px;overflow:hidden}
+.chunks>div>div{height:100%;background:var(--brass);border-radius:3px}
+.cap{margin:11px 0 15px;font-size:.8rem;color:var(--dim)}
+.bar{height:9px;background:#0B0C0F;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;width:72%;border-radius:999px;transition:width .3s ease}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#15161B;border-radius:12px;padding:12px;text-align:left}
+.tile .k{font-size:.72rem;color:var(--dim)}
+.tile .v{font-family:var(--ff-serif);font-weight:600;font-size:1.2rem;margin-top:3px}
+.tile .v small{font-family:var(--ff-sans);font-size:.72rem;color:var(--dim);font-weight:500}
+.done{margin-top:15px;display:flex;align-items:center;gap:9px;font-size:.82rem;color:#83D6AB}
+
+/* ---- bandeau sites ---- */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink3);padding-block:20px;overflow:hidden}
+.strip .lab{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px;text-align:center}
+.track{display:flex;width:max-content;gap:40px;animation:marquee 26s linear infinite;will-change:transform}
+.strip:hover .track{animation-play-state:paused}
+.track span{font-family:var(--ff-serif);font-size:1.18rem;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:40px}
+.track span::after{content:"◆";color:var(--brass-dim);font-size:.6rem}
+
+/* ---- vérité ---- */
+.truth{border-bottom:1px solid var(--line);background:var(--ink)}
+.truth-in{padding-block:66px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:start}
+.truth .lead{font-family:var(--ff-serif);font-weight:600;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.32;max-width:28ch;letter-spacing:-.01em}
+.truth .lead b{color:var(--brass);font-weight:600}
+.truth .side{font-size:.97rem;color:var(--muted);border-left:2px solid var(--brass-dim);padding-left:22px;max-width:36ch}
+@media (max-width:780px){.truth-in{grid-template-columns:1fr;gap:26px}.truth .side{border-left:none;border-top:2px solid var(--brass-dim);padding:18px 0 0}}
+
+section{padding-block:76px}
+.sec-top{max-width:42ch;margin-bottom:44px}
+.sec-top h2{font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.08;margin-top:10px}
+.sec-top p{color:var(--muted);margin:.8rem 0 0}
+
+/* ---- comparatif vitesse ---- */
+.speed{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.race{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.lane .lane-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.lane .name{font-weight:600}
+.lane .name small{color:var(--dim);font-weight:400;font-size:.85rem}
+.lane .time{font-family:var(--ff-serif);font-weight:600}
+.lane .rail{height:30px;background:#121318;border:1px solid var(--line-soft);border-radius:9px;overflow:hidden;position:relative}
+.lane .load{height:100%;width:0;border-radius:8px 0 0 8px}
+.lane.slow .load{background:linear-gradient(90deg,#3a4a42,#55665d);--w:34%}
+.lane.fast .load{background:linear-gradient(90deg,var(--forest-deep),var(--forest));--w:100%}
+.race.go .lane.slow .load{animation:grow 6s linear forwards}
+.race.go .lane.fast .load{animation:grow 2.1s cubic-bezier(.2,.7,.2,1) forwards}
+@media (prefers-reduced-motion:reduce){.lane .load{width:var(--w)}}
+.race .cap{margin-top:18px;font-size:.84rem;color:var(--dim)}
+
+/* ---- fonctions ---- */
+.grid-f{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .18s ease,border-color .18s ease}
+.fcard:hover{transform:translateY(-3px);border-color:var(--brass-dim)}
+.fcard .ico{width:52px;height:52px;border-radius:14px;background:radial-gradient(circle at 30% 25%,rgba(227,192,122,.20),rgba(227,192,122,.05));border:1px solid rgba(227,192,122,.28);display:grid;place-items:center;margin-bottom:16px}
+.fcard h3{font-size:1.2rem;display:flex;align-items:baseline;gap:10px}
+.fcard h3 .no{font-family:var(--ff-mono);font-size:.72rem;color:var(--brass-dim);font-weight:500}
+.fcard p{margin:9px 0 0;color:var(--muted);font-size:.97rem}
+.fcard p b{color:var(--fg);font-weight:600}
+@media (max-width:860px){.grid-f{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid-f{grid-template-columns:1fr}}
+
+/* ---- slideshow aperçu ---- */
+.shots{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.slider{position:relative;margin-top:40px}
+.viewport{overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--ink3)}
+.slides{display:flex;transition:transform .55s cubic-bezier(.4,.1,.1,1);will-change:transform}
+.slide{min-width:100%;padding:36px;display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+.slide.rev{grid-template-columns:1.05fr .95fr}
+.slide.rev .txt{order:2}
+.slide .txt .k{font-family:var(--ff-serif);font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.slide .txt h3{font-size:1.55rem;margin:12px 0 10px}
+.slide .txt p{color:var(--muted);margin:0;font-size:1rem}
+@media(max-width:780px){.slide,.slide.rev{grid-template-columns:1fr;gap:22px;padding:24px}.slide.rev .txt{order:0}}
+/* fenêtre d'appli mock */
+.appwin{background:linear-gradient(162deg,#181A20,#111318);border:1px solid #2A2D34;border-radius:14px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.appbar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#141519;border-bottom:1px solid #24272E}
+.appbar i{width:10px;height:10px;border-radius:50%;background:#33373F}
+.appbar .ti{margin-left:9px;font-size:.76rem;color:var(--dim)}
+.appbody{padding:16px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;background:#15161B;margin-bottom:9px}
+.row:last-child{margin-bottom:0}
+.row .ri{width:30px;height:30px;flex:none;border-radius:8px;background:var(--forest-deep);color:var(--brass);display:grid;place-items:center}
+.row .rb{flex:1;min-width:0}
+.row .rn{font-size:.84rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .rbar{height:6px;background:#23262C;border-radius:4px;margin-top:6px;overflow:hidden}
+.row .rbar>div{height:100%;border-radius:4px;background:var(--brass)}
+.row .rs{font-size:.68rem;font-weight:700;border-radius:999px;padding:4px 9px;flex:none}
+.rs.go{background:var(--brass);color:#0B1310}
+.rs.plan{background:#20302a;color:#B9CFC4}
+.rs.ok{background:rgba(51,184,123,.16);color:#83D6AB}
+/* planificateur */
+.sched{background:#15161B;border-radius:12px;padding:18px}
+.sched .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sched .hd .t{font-weight:600;font-size:.92rem}
+.toggle{width:44px;height:25px;border-radius:999px;background:var(--forest);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;background:#06120C}
+.win{display:flex;align-items:center;justify-content:center;gap:18px;padding:14px 0}
+.win .h{font-family:var(--ff-serif);font-weight:700;font-size:2rem;color:var(--fg)}
+.win .arrow{color:var(--brass)}
+.win .lbl{display:block;font-size:.66rem;color:var(--dim);text-align:center;margin-top:3px}
+.sched .note{margin-top:10px;font-size:.76rem;color:var(--dim);display:flex;align-items:center;gap:7px}
+/* coller un lien */
+.paste{background:#15161B;border-radius:12px;padding:16px}
+.paste .bar{display:flex;align-items:center;gap:9px;background:#0F1014;border:1px solid #223029;border-radius:10px;padding:10px 12px}
+.paste .bar .u{flex:1;min-width:0;font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paste .sel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;background:#0F1014;border:1px solid #223029;border-radius:10px;padding:10px 12px;font-size:.82rem}
+.paste .sel .q{color:var(--fg);font-weight:600}
+.paste .go2{margin-top:11px;width:100%;background:var(--forest);color:#06120C;border:0;border-radius:10px;padding:11px;font-family:var(--ff-sans);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:8px;cursor:default}
+/* commandes */
+.sl-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.dots{display:flex;gap:9px}
+.dots button{width:9px;height:9px;border-radius:50%;background:#33373F;border:0;cursor:pointer;padding:0;transition:width .25s ease,background .25s ease}
+.dots button.on{background:var(--brass);width:26px;border-radius:5px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:border-color .15s ease,transform .12s ease}
+.arrows button:hover{border-color:var(--brass-dim);transform:translateY(-1px)}
+
+/* ---- tarifs ---- */
+.pricing{background:var(--ink3);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.price{background:var(--ink);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;position:relative}
+.price.hot{border-color:var(--brass-dim);background:linear-gradient(180deg,#182620,#0F1A15);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.price.hot::before{content:"Le plus pris";position:absolute;top:-11px;left:28px;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:#0B1310;background:var(--brass);padding:4px 12px;border-radius:999px;font-weight:700}
+.price .tag{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);height:1rem}
+.price h3{font-size:1.35rem;margin:12px 0 2px}
+.price .amt{font-family:var(--ff-serif);font-weight:700;font-size:2.5rem;line-height:1;margin:14px 0 4px}
+.price .amt small{font-family:var(--ff-sans);font-size:.9rem;font-weight:500;color:var(--dim)}
+.price .who{color:var(--muted);font-size:.9rem;min-height:2.6em}
+.price ul{list-style:none;margin:18px 0 24px;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.price li{display:flex;gap:10px;font-size:.93rem;color:var(--muted)}
+.price li svg{flex:none;margin-top:3px;color:var(--forest)}
+@media (max-width:860px){.prices{grid-template-columns:1fr;max-width:29rem}}
+
+/* ---- acheter ---- */
+.buy{position:relative;overflow:hidden}
+.buy .gl{position:absolute;top:-120px;right:-80px;width:440px;height:440px;background:radial-gradient(circle,rgba(227,192,122,.1),transparent 68%);pointer-events:none;z-index:-1}
+.buy-grid{display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-top:36px}
+.steps{flex:1 1 400px;min-width:0}
+.step{display:flex;gap:18px}
+.step .rail{display:flex;flex-direction:column;align-items:center}
+.step .num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--brass);color:#0B1310;font-family:var(--ff-serif);font-weight:700;font-size:17px;display:grid;place-items:center}
+.step .line{flex:1;width:2px;background:linear-gradient(var(--brass),#2A2D34);margin:8px 0;border-radius:2px}
+.step .body{padding-bottom:28px}
+.step h3{font-size:1.14rem;margin-bottom:6px}
+.step p{margin:0;color:var(--muted);font-size:.96rem}
+.step .key{font-family:var(--ff-mono);letter-spacing:1.3px;font-size:13px;color:var(--brass)}
+.mm{margin-top:12px;display:flex;flex-wrap:wrap;gap:9px}
+.mm span{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;border-radius:999px;padding:5px 12px}
+.mm .om{color:#F2B079;background:rgba(245,130,31,.12);border:1px solid rgba(245,130,31,.28)}
+.mm .mo{color:#86B2F2;background:rgba(30,111,232,.12);border:1px solid rgba(30,111,232,.28)}
+.mm .dt{width:8px;height:8px;border-radius:50%}
+.phone{flex:1 1 290px;min-width:0;display:flex;justify-content:center}
+.dev{width:300px;max-width:100%;background:#060C09;border:1px solid #2A2D34;border-radius:42px;padding:11px;box-shadow:0 44px 100px rgba(0,0,0,.6)}
+.scr{background:#0F1014;border-radius:32px;overflow:hidden}
+.notch{height:26px;display:grid;place-items:center}
+.notch span{width:90px;height:6px;background:#1A2822;border-radius:999px}
+.ph-hd{display:flex;align-items:center;gap:11px;padding:11px 14px;background:#122119;border-bottom:1px solid #23262C}
+.ph-av{width:36px;height:36px;border-radius:50%;background:var(--forest-deep);color:#E3C07A;display:grid;place-items:center;font-family:var(--ff-serif);font-weight:700}
+.ph-on{display:flex;align-items:center;gap:6px;font-size:.72rem;color:#83D6AB}
+.chat{padding:14px 12px 16px;display:flex;flex-direction:column;gap:9px}
+.day{align-self:center;font-size:.68rem;color:#64756C;background:#191B20;border-radius:999px;padding:3px 11px}
+.msg{max-width:84%;font-size:.84rem;border-radius:14px;padding:8px 11px;line-height:1.4}
+.me{align-self:flex-end;background:#13463A;color:#ECF3EF;border-radius:14px 14px 4px 14px}
+.them{align-self:flex-start;background:#1A2824;color:#E9EEEB;border-radius:14px 14px 14px 4px}
+.pay{align-self:flex-end;background:#13463A;border-radius:14px 14px 4px 14px;padding:7px;max-width:84%}
+.pay .in{display:flex;align-items:center;gap:9px;background:rgba(245,130,31,.16);border-radius:10px;padding:8px 10px}
+.pay .sq{width:30px;height:30px;flex:none;border-radius:8px;background:#F5821F;display:grid;place-items:center}
+.pay .amt{font-family:var(--ff-serif);font-weight:700;font-size:15px;color:#fff}
+.typing{align-self:flex-start;display:flex;gap:4px;background:#1A2824;border-radius:14px;padding:11px 13px}
+.typing span{width:6px;height:6px;border-radius:50%;background:#8FA19B}
+
+/* ---- questions ---- */
+.faq{background:var(--ink2);border-top:1px solid var(--line)}
+.ql{margin-top:30px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 2px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--ff-serif);font-weight:600;font-size:1.1rem}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--brass);transition:transform .2s ease,background .2s ease}
+details[open] summary .pm{transform:rotate(45deg);background:var(--forest-soft)}
+details p{margin:0 0 20px;color:var(--muted);font-size:.96rem;max-width:62ch}
+
+/* ---- télécharger ---- */
+.get{text-align:center;border-top:1px solid var(--line);background:var(--ink3);position:relative;overflow:hidden}
+.get .gl{position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,rgba(51,184,123,.12),transparent 55%);pointer-events:none}
+.get h2{font-size:clamp(2rem,4.2vw,3rem);line-height:1.06;max-width:20ch;margin:0 auto}
+.get p.s{color:var(--muted);margin:16px auto 0;max-width:42ch}
+.get .act{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.get .note{font-size:.84rem;color:var(--dim);max-width:46ch}
+.get .note b{color:var(--muted);font-weight:600}
+.big{font-size:1.08rem;padding:16px 32px;border-radius:14px}
+
+footer{border-top:1px solid var(--line);padding-block:42px 50px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:22px;align-items:center}
+.foot .l{display:flex;align-items:center;gap:12px}
+.foot small{color:var(--dim);font-size:.82rem;line-height:1.6}
+.foot .wa{color:var(--fg);font-weight:600}
+.foot .links{display:flex;gap:18px;font-size:.84rem}
+.foot .links a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <span class="mk">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E3C07A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      <b>CSI&#8201;Download</b>
+    </div>
+    <div class="nav-links">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#apercu">Aperçu</a>
+      <a href="#vitesse">Vitesse</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#acheter">Acheter</a>
+      <a class="btn" href="#telecharger">Essayer gratuitement</a>
+    </div>
+  </div>
+</nav>
+
+<!-- APERÇU / SLIDESHOW -->
+<section id="apercu" class="shots">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">Le logiciel en images</span>
+      <h2>Simple à l'écran, puissant dessous.</h2>
+      <p>Une liste claire, un planificateur pour la nuit, et un lien qui devient un fichier. Faites défiler l'aperçu.</p>
+    </div>
+
+    <div class="slider reveal" id="slider">
+      <div class="viewport">
+        <div class="slides" id="slides">
+
+          <!-- Slide 1 -->
+          <div class="slide">
+            <div class="txt">
+              <span class="k">01 · Vos téléchargements</span>
+              <h3>Tout au même endroit.</h3>
+              <p>Ce qui descend, ce qui est planifié, ce qui est terminé. Chaque gros fichier est tiré en 8 connexions à la fois — vous voyez la progression en direct.</p>
+            </div>
+            <div class="vis">
+              <div class="appwin">
+                <div class="appbar"><i></i><i></i><i></i><span class="ti">CSI Download</span></div>
+                <div class="appbody">
+                  <div class="row">
+                    <span class="ri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/></svg></span>
+                    <div class="rb"><div class="rn">Formation_cyber_3.mp4</div><div class="rbar"><div style="width:72%"></div></div></div>
+                    <span class="rs go">72 %</span>
+                  </div>
+                  <div class="row">
+                    <span class="ri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>
+                    <div class="rb"><div class="rn">Serie_complete.zip</div></div>
+                    <span class="rs plan">Planifié 22:00</span>
+                  </div>
+                  <div class="row">
+                    <span class="ri"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <div class="rb"><div class="rn">Rapport_annuel.pdf</div></div>
+                    <span class="rs ok">Terminé</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="slide rev">
+            <div class="txt">
+              <span class="k">02 · Planificateur</span>
+              <h3>La data part quand vous dormez.</h3>
+              <p>Réglez une fenêtre de nuit — par exemple 22 h à 6 h — et laissez les gros fichiers s'y lancer seuls. Au réveil, c'est téléchargé, sans toucher au forfait de la journée.</p>
+            </div>
+            <div class="vis">
+              <div class="appwin">
+                <div class="appbar"><i></i><i></i><i></i><span class="ti">Planificateur</span></div>
+                <div class="appbody">
+                  <div class="sched">
+                    <div class="hd"><span class="t">Télécharger la nuit</span><span class="toggle" aria-hidden="true"></span></div>
+                    <div class="win">
+                      <div><span class="h">22:00</span><span class="lbl">Début</span></div>
+                      <span class="arrow"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+                      <div><span class="h">06:00</span><span class="lbl">Fin</span></div>
+                    </div>
+                    <div class="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E3C07A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>2 fichiers en attente démarreront à 22:00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="slide">
+            <div class="txt">
+              <span class="k">03 · Un lien, un fichier</span>
+              <h3>Collez. Choisissez. Téléchargez.</h3>
+              <p>Une vidéo, un lien MEGA, un partage Smash ou WeTransfer ? Collez l'adresse, choisissez la qualité, et CSI Download en fait un vrai fichier sur votre disque.</p>
+            </div>
+            <div class="vis">
+              <div class="appwin">
+                <div class="appbar"><i></i><i></i><i></i><span class="ti">Nouveau téléchargement</span></div>
+                <div class="appbody">
+                  <div class="paste">
+                    <div class="bar">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB2A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+                      <span class="u">https://youtube.com/watch?v=…</span>
+                    </div>
+                    <div class="sel"><span>Format</span><span class="q">Vidéo · Meilleure qualité ▾</span></div>
+                    <div class="go2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/></svg>Télécharger</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sl-nav">
+        <div class="dots" id="dots" role="tablist" aria-label="Choisir une image"></div>
+        <div class="arrows">
+          <button id="prev" aria-label="Image précédente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button id="next" aria-label="Image suivante"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+  <div class="wrap hero-in">
+    <div>
+      <span class="stamp eyebrow"><span class="d"></span>Fait à Ouagadougou · CSI Academy</span>
+      <h1>Télécharger vite, sans y laisser tout son <span class="hl">forfait</span>.</h1>
+      <p class="sub">CSI Download découpe chaque fichier pour aller plus vite, repart tout seul quand la connexion saute, et vous laisse choisir quand dépenser votre data. En français, payable par Mobile Money.</p>
+      <div class="cta">
+        <a class="btn btn-forest big" href="#telecharger">Télécharger — essai 15 jours</a>
+        <a class="btn btn-ghost" href="#vitesse">Voir la différence</a>
+      </div>
+      <p class="fine">
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows 10 et 11</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Chrome, Edge, Firefox</span>
+        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>0 F pendant 15 jours</span>
+      </p>
+    </div>
+
+    <div class="panel f-float" role="img" aria-label="Aperçu de CSI Download pendant un téléchargement">
+      <div class="top">
+        <span class="fname"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 8 6 4-6 4V8z"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></span><span class="t">Formation_cyber_3.mp4</span></span>
+        <span class="badge"><span style="width:6px;height:6px;border-radius:50%;background:#0B1310"></span>En cours</span>
+      </div>
+      <div class="chunks">
+        <div><div class="f-chunk" style="animation-duration:1.6s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.1s;animation-delay:.25s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:1.8s;animation-delay:.5s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.4s;animation-delay:.15s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:1.9s;animation-delay:.6s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.2s;animation-delay:.35s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:1.7s;animation-delay:.7s"></div></div>
+        <div><div class="f-chunk" style="animation-duration:2.3s;animation-delay:.45s"></div></div>
+      </div>
+      <p class="cap">8 connexions en même temps — une qui se libère aide aussitôt la plus lente.</p>
+      <div class="bar"><div id="bar" class="f-shimmer" style="width:72%"></div></div>
+      <div class="tiles">
+        <div class="tile"><div class="k">Vitesse</div><div class="v"><span id="spd">3,8</span> <small>Mo/s</small></div></div>
+        <div class="tile"><div class="k">Reçu</div><div class="v"><span id="pct">72</span> %</div></div>
+        <div class="tile"><div class="k">Aujourd'hui</div><div class="v">320 <small>Mo</small></div></div>
+      </div>
+      <div class="done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rapport_annuel.pdf terminé · aucune menace</div>
+    </div>
+  </div>
+</header>
+
+<!-- BANDEAU SITES -->
+<div class="strip">
+  <div class="wrap"><div class="lab">Transforme un lien en vrai fichier sur votre disque</div></div>
+  <div class="track" aria-hidden="true">
+    <span>YouTube<span></span>Facebook<span></span>MEGA<span></span>Smash<span></span>WeTransfer<span></span>Google&nbsp;Drive<span></span>TikTok<span></span>Vimeo<span></span></span>
+    <span>YouTube<span></span>Facebook<span></span>MEGA<span></span>Smash<span></span>WeTransfer<span></span>Google&nbsp;Drive<span></span>TikTok<span></span>Vimeo<span></span></span>
+  </div>
+</div>
+
+<!-- VÉRITÉ -->
+<section class="truth" style="padding:0">
+  <div class="wrap truth-in">
+    <p class="lead reveal">Ici, une connexion, ça se mérite. Le fichier plante à 80 %, et ce sont deux gigas repartis à <b>zéro</b>.</p>
+    <p class="side reveal">Les bons logiciels pour ça se paient par carte Visa — que presque personne n'a ici. Alors on installe un crack, et avec lui, souvent, un virus. On a fait CSI Download pour sortir de là : propre, en français, et payable comme on paie vraiment, par Mobile Money.</p>
+  </div>
+</section>
+
+<!-- COMPARATIF VITESSE -->
+<section id="vitesse" class="speed">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">La différence</span>
+      <h2>Le même fichier. Pas le même temps.</h2>
+      <p>Le navigateur ouvre une seule connexion. CSI Download en ouvre huit et les fait travailler ensemble.</p>
+    </div>
+    <div class="race reveal" id="race">
+      <div class="lane slow">
+        <div class="lane-top"><span class="name">Navigateur seul <small>· 1 connexion</small></span><span class="time">≈ 6 min</span></div>
+        <div class="rail"><div class="load"></div></div>
+      </div>
+      <div class="lane fast">
+        <div class="lane-top"><span class="name">CSI Download <small>· 8 connexions</small></span><span class="time">≈ 2 min</span></div>
+        <div class="rail"><div class="load"></div></div>
+      </div>
+      <p class="cap">Illustration d'un même fichier d'environ 1,5 Go. Le gain réel dépend du serveur et de votre connexion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FONCTIONS -->
+<section id="fonctions">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">Ce qu'il fait</span>
+      <h2>Pensé pour nos connexions, pas pour un bureau à fibre.</h2>
+    </div>
+    <div class="grid-f">
+      <div class="fcard reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3.5 18a8.5 8.5 0 1 1 17 0" fill="rgba(51,184,123,.18)" stroke="#33B87B" stroke-width="1.6" stroke-linecap="round"/><path d="M12 15.5 16.5 10" stroke="#E3C07A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.7" fill="#E3C07A"/></svg></div>
+        <h3><span class="no">01</span>Plus vite</h3>
+        <p>Il coupe chaque fichier en plusieurs morceaux tirés <b>en même temps</b>. Un gros téléchargement se termine en une fraction du temps habituel.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.3-5.6" stroke="#33B87B" stroke-width="1.6" stroke-linecap="round"/><path d="M20 4v4h-4" stroke="#33B87B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.2 9.3 15 12l-4.8 2.7z" fill="#E3C07A"/></svg></div>
+        <h3><span class="no">02</span>Il repart seul</h3>
+        <p>Le courant saute, la connexion tombe, vous fermez le PC ? Il <b>reprend où il s'était arrêté</b> — jamais depuis le début.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="14" width="3.3" height="6.5" rx="1" fill="#33B87B"/><rect x="8" y="10" width="3.3" height="10.5" rx="1" fill="#33B87B" opacity=".75"/><rect x="13" y="6" width="3.3" height="14.5" rx="1" fill="#33B87B" opacity=".5"/><path d="m17.5 7 1.8 1.8L23 5" stroke="#E3C07A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3><span class="no">03</span>Il respecte votre forfait</h3>
+        <p>Programmez les gros fichiers pour la nuit, voyez quand vous êtes en <b>données mobiles</b>, posez un plafond. C'est vous qui décidez quand la data part.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="rgba(51,184,123,.18)" stroke="#33B87B" stroke-width="1.6"/><path d="M10 9.2 15 12l-5 2.8z" fill="#E3C07A"/></svg></div>
+        <h3><span class="no">04</span>Vidéos, MEGA, partages</h3>
+        <p>YouTube, Facebook, les liens <b>MEGA</b>, Smash, WeTransfer, Google Drive… il les transforme en un vrai fichier sur votre disque.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.5v5.5c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V5.5z" fill="rgba(51,184,123,.18)" stroke="#33B87B" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.2 2.2 4.2-4.4" stroke="#E3C07A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3><span class="no">05</span>Propre</h3>
+        <p>Chaque fichier passe à l'<b>antivirus Windows</b> en arrivant. Pas de crack douteux, pas de mauvaise surprise sur vos postes.</p>
+      </div>
+      <div class="fcard reveal">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v10.5H9.5L5 19z" fill="rgba(51,184,123,.18)" stroke="#33B87B" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="10.2" r="1.15" fill="#E3C07A"/><circle cx="12.5" cy="10.2" r="1.15" fill="#E3C07A"/><circle cx="16" cy="10.2" r="1.15" fill="#E3C07A"/></svg></div>
+        <h3><span class="no">06</span>En français, et on répond</h3>
+        <p>Une question, un souci ? Vous écrivez sur <b>WhatsApp</b>, et c'est une personne à Ouaga qui répond — pas un robot à l'autre bout du monde.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section id="tarifs" class="pricing">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">Tarifs</span>
+      <h2>Un prix, une fois. Pas d'abonnement.</h2>
+      <p>Commencez gratuitement : la version Pro est offerte pendant 15 jours, le temps de voir la différence sur vos propres téléchargements.</p>
+    </div>
+    <div class="prices">
+      <div class="price reveal">
+        <div class="tag">Essai</div>
+        <h3>Gratuit</h3>
+        <div class="amt">0 <small>FCFA · 15 jours</small></div>
+        <p class="who">Pour tout le monde, à l'installation.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Toutes les fonctions Pro</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sans carte, sans engagement</li>
+        </ul>
+        <a class="btn btn-ghost" href="#telecharger">Télécharger</a>
+      </div>
+      <div class="price hot reveal">
+        <div class="tag">&nbsp;</div>
+        <h3>Pro</h3>
+        <div class="amt">10 000 <small>FCFA · à vie</small></div>
+        <p class="who">Une personne, un ordinateur.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vitesse maximale, sans limite</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vidéos, MEGA, liens de partage</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mises à jour et support inclus</li>
+        </ul>
+        <a class="btn" href="#acheter">Acheter la version Pro</a>
+      </div>
+      <div class="price reveal">
+        <div class="tag">Pour un parc</div>
+        <h3>Établissement</h3>
+        <div class="amt">50 000 <small>FCFA · 10 postes</small></div>
+        <p class="who">École, cybercafé, entreprise.</p>
+        <ul>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tout le Pro, sur 10 postes</li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Support prioritaire</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/22676129463?text=Bonjour%2C%20je%20souhaite%20une%20licence%20%C3%89tablissement%20CSI%20Download.">Commander par WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHETER -->
+<section id="acheter" class="buy">
+  <div class="gl"></div>
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">Comment acheter</span>
+      <h2>Cinq minutes, par Mobile Money.</h2>
+      <p>Du lundi au samedi, depuis Ouaga. En face de vous, une personne sur WhatsApp — pas un formulaire.</p>
+    </div>
+    <div class="buy-grid">
+      <div class="steps reveal">
+        <div class="step">
+          <div class="rail"><span class="num">1</span><span class="line"></span></div>
+          <div class="body">
+            <h3>Notez votre code poste</h3>
+            <p>Dans CSI Download : <b style="color:var(--fg)">Réglages ▸ Licence</b>. Un code s'affiche, par exemple <span class="key">H2YC-GZUP</span>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><span class="num">2</span><span class="line"></span></div>
+          <div class="body">
+            <h3>Payez, puis envoyez la preuve</h3>
+            <p>10 000 F au <b style="color:var(--fg);white-space:nowrap">+226 66 49 32 31</b>, puis envoyez la capture + votre code poste sur WhatsApp.</p>
+            <div class="mm">
+              <span class="om"><span class="dt" style="background:#F5821F"></span>Orange Money</span>
+              <span class="mo"><span class="dt" style="background:#1E6FE8"></span>Moov Money</span>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="rail"><span class="num">3</span></div>
+          <div class="body">
+            <h3>Collez votre clé</h3>
+            <p>On vous renvoie votre clé. Vous la collez dans <b style="color:var(--fg)">Réglages ▸ Licence</b>, vous cliquez sur <b style="color:var(--fg)">Activer</b>. C'est fait, à vie.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone reveal">
+        <div class="dev f-float">
+          <div class="scr">
+            <div class="notch"><span></span></div>
+            <div class="ph-hd">
+              <span class="ph-av">C</span>
+              <div style="line-height:1.25"><div style="font-family:var(--ff-serif);font-weight:600;font-size:14px">CSI Download</div><div class="ph-on"><span class="f-pulse" style="width:7px;height:7px;border-radius:50%;background:#83D6AB"></span>en ligne</div></div>
+            </div>
+            <div class="chat">
+              <div class="day">Aujourd'hui</div>
+              <div class="msg me">Bonjour 👋 je veux la version Pro</div>
+              <div class="pay">
+                <div class="in"><span class="sq"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1310" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span><div style="line-height:1.3"><div style="font-size:11px;color:#E9EEEB;opacity:.8">Orange Money · envoyé</div><div class="amt">10 000 FCFA</div></div></div>
+                <div style="text-align:right;font-size:10px;color:#A7C4B8;margin-top:4px">19:02 ✓✓</div>
+              </div>
+              <div class="msg me">Code poste : <span class="key" style="font-family:var(--ff-mono);color:#FFE6B8">H2YC-GZUP</span></div>
+              <div class="msg them">Bien reçu, merci ! Voici votre clé 🔑</div>
+              <div class="msg them"><div style="font-size:11px;color:#8FA19B;margin-bottom:3px">Clé Pro · à vie</div><span class="key" style="font-family:var(--ff-mono);color:var(--brass)">CSIP-7K2M-9QXE-H4D8</span></div>
+              <div class="msg them">Collez-la dans Réglages ▸ Licence ✅</div>
+              <div class="typing"><span class="f-dot"></span><span class="f-dot" style="animation-delay:.2s"></span><span class="f-dot" style="animation-delay:.4s"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-top reveal"><span class="eyebrow">Questions</span><h2>Ce qu'on nous demande le plus.</h2></div>
+    <div class="ql reveal">
+      <details open><summary>L'essai est vraiment gratuit ?<span class="pm">+</span></summary><p>Oui, 15 jours, sans carte et sans engagement. À la fin, le logiciel repasse en version gratuite — qui accélère déjà vos téléchargements.</p></details>
+      <details><summary>Je paie comment ?<span class="pm">+</span></summary><p>Par Orange Money ou Moov Money. Vous envoyez la preuve sur WhatsApp, on vous renvoie votre clé. Aucune carte bancaire.</p></details>
+      <details><summary>Un seul paiement, vraiment à vie ?<span class="pm">+</span></summary><p>Oui. 10 000 FCFA une fois, pour cet ordinateur, pour toujours. Les mises à jour sont comprises.</p></details>
+      <details><summary>Et sur plusieurs postes ?<span class="pm">+</span></summary><p>L'offre Établissement couvre 10 postes pour 50 000 FCFA — pensée pour les écoles, cybercafés et entreprises.</p></details>
+      <details><summary>Ça marche sur mon PC ?<span class="pm">+</span></summary><p>Windows 10 et 11. Une extension pour Chrome, Edge et Firefox capte les liens au passage.</p></details>
+      <details><summary>Les vidéos, c'est légal ?<span class="pm">+</span></summary><p>Téléchargez les vidéos dont vous avez les droits : vos cours, vos contenus, ceux sous licence libre ou avec l'accord de l'auteur.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- TÉLÉCHARGER -->
+<section id="telecharger" class="get">
+  <div class="gl"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow">Essai gratuit</span>
+    <h2 style="margin-top:12px">Essayez la version Pro 15 jours. Gratuitement.</h2>
+    <p class="s">Installez, testez sur vos vrais téléchargements, et voyez la différence. Vous décidez après.</p>
+    <div class="act">
+      <a class="btn btn-forest big" href="https://github.com/academycsi3-commits/csi-download/releases/download/v3.4.1/CSIDownload-Installation-3.4.1.exe">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Télécharger CSI Download
+      </a>
+      <p class="note">Si Windows affiche un bandeau bleu « Windows a protégé votre PC », cliquez sur <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b> — c'est normal pour un logiciel récent.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="l">
+      <span class="brand"><span class="mk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3C07A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg></span></span>
+      <small><b style="color:var(--fg);font-family:var(--ff-serif)">CSI Download</b><br>Un logiciel de CSI Academy — Ouagadougou, Burkina Faso.</small>
+    </div>
+    <div>
+      <small>Une question avant d'acheter ?<br><a class="wa" href="https://wa.me/22676129463?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20CSI%20Download.">WhatsApp +226 76 12 94 63</a></small>
+      <div class="links" style="margin-top:10px"><a href="confidentialite.html">Confidentialité</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // démo de vitesse du panneau
+  try{
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reduce){
+      var bar=document.getElementById('bar'), pct=document.getElementById('pct'), spd=document.getElementById('spd');
+      if(bar&&pct&&spd){
+        var p=58;
+        setInterval(function(){
+          p += Math.random()*4 + 1.4;
+          if(p>100){ p = 12 + Math.random()*22; }
+          var v=Math.round(p);
+          bar.style.width = v + '%'; pct.textContent = v;
+          spd.textContent = (2.6 + Math.random()*2.3).toFixed(1).replace('.', ',');
+        }, 320);
+      }
+    }
+    // apparition au défilement
+    var els = [].slice.call(document.querySelectorAll('.reveal'));
+    if('IntersectionObserver' in window && !reduce){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, {threshold:.12});
+      els.forEach(function(el){ io.observe(el); });
+    } else { els.forEach(function(el){ el.classList.add('in'); }); }
+    // course de vitesse quand visible
+    var race = document.getElementById('race');
+    if(race){
+      if(reduce){ race.classList.add('go'); }
+      else if('IntersectionObserver' in window){
+        var io2 = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if(e.isIntersecting){ race.classList.add('go'); io2.unobserve(race); } });
+        }, {threshold:.4});
+        io2.observe(race);
+      } else { race.classList.add('go'); }
+    }
+  }catch(e){}
+})();
+
+/* ---- slideshow ---- */
+(function(){
+  try{
+    var track=document.getElementById('slides');
+    var slider=document.getElementById('slider');
+    if(!track||!slider) return;
+    var total=track.children.length, i=0, timer=null;
+    var dots=document.getElementById('dots');
+    for(var d=0;d<total;d++){(function(n){
+      var b=document.createElement('button');
+      b.setAttribute('role','tab'); b.setAttribute('aria-label','Image '+(n+1));
+      b.addEventListener('click',function(){go(n,true);});
+      dots.appendChild(b);
+    })(d);}
+    function render(){
+      track.style.transform='translateX(-'+(i*100)+'%)';
+      var ds=dots.children;
+      for(var k=0;k<ds.length;k++){ ds[k].className = k===i?'on':''; }
+    }
+    function go(n,stop){ i=(n+total)%total; render(); if(stop) rest(); }
+    function next(){ go(i+1); }
+    function prev(){ go(i-1); }
+    document.getElementById('next').addEventListener('click',function(){next();rest();});
+    document.getElementById('prev').addEventListener('click',function(){prev();rest();});
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function start(){ if(reduce) return; stop(); timer=setInterval(next,5200); }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+    function rest(){ stop(); start(); }
+    slider.addEventListener('mouseenter',stop);
+    slider.addEventListener('mouseleave',start);
+    // flèches clavier quand le slider est visible
+    document.addEventListener('keydown',function(e){
+      var r=slider.getBoundingClientRect();
+      if(r.top<window.innerHeight && r.bottom>0){
+        if(e.key==='ArrowRight'){ next(); rest(); }
+        if(e.key==='ArrowLeft'){ prev(); rest(); }
+      }
+    });
+    // glisser au doigt
+    var x0=null;
+    track.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; stop(); },{passive:true});
+    track.addEventListener('touchend',function(e){
+      if(x0===null) return;
+      var dx=e.changedTouches[0].clientX-x0;
+      if(Math.abs(dx)>40){ dx<0?next():prev(); }
+      x0=null; start();
+    });
+    render(); start();
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
