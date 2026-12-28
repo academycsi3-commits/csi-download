@@ -90,6 +90,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .sub{margin:24px 0 0;max-width:36ch;color:var(--muted);font-size:1.13rem}
 .hero .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:13px;align-items:center}
 .hero .fine{margin:18px 0 0;font-size:.85rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 16px}
+.hstats{display:flex;gap:30px;margin-top:26px;flex-wrap:wrap}
+.hstats .st{display:flex;align-items:center;gap:10px}
+.hstats .st b{font-family:var(--ff-serif);font-weight:800;font-size:2.1rem;color:var(--forest);line-height:.95;letter-spacing:-.02em}
+.hstats .st small{font-size:.78rem;color:var(--muted);line-height:1.2}
 .hero .fine span{display:inline-flex;align-items:center;gap:7px}
 .hero .fine svg{color:var(--forest)}
 @media (max-width:880px){.hero-in{grid-template-columns:1fr;gap:40px;padding-block:52px 44px}.hero .sub{max-width:48ch}}
@@ -442,10 +446,14 @@ footer{border-top:1px solid var(--line);padding-block:42px 50px}
         <a class="btn btn-forest big" href="#telecharger">Télécharger — essai 15 jours</a>
         <a class="btn btn-ghost" href="#vitesse">Voir la différence</a>
       </div>
+      <div class="hstats">
+        <div class="st"><b>8×</b><small>plus vite<br>(8 connexions)</small></div>
+        <div class="st"><b>15 j</b><small>d'essai<br>gratuit</small></div>
+        <div class="st"><b>100%</b><small>sans pub<br>ni mouchard</small></div>
+      </div>
       <p class="fine">
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Windows 10 et 11</span>
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Chrome, Edge, Firefox</span>
-        <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>0 F pendant 15 jours</span>
       </p>
     </div>
 
